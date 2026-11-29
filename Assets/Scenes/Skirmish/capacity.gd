@@ -1,5 +1,6 @@
 class_name Capacity extends Node3D
 
+@export var capacity_name: String
 @export var isAttack: bool
 @export var isInteract: bool
 @export var triggerDevastation: bool

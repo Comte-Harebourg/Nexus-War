@@ -1286,6 +1286,7 @@ libraries/ = SubResource("AnimationLibrary_dlcpj")
 
 [node name="Attack" type="Node3D" parent="Capacity" unique_id=1431686329]
 script = ExtResource("4_tu4la")
+capacity_name = "TIR"
 isAttack = true
 minRange = 1
 maxRange = 2
@@ -1294,6 +1295,7 @@ rayon = 1
 
 [node name="Grenada!" type="Node3D" parent="Capacity" unique_id=2125921535]
 script = ExtResource("4_tu4la")
+capacity_name = "GRENADE"
 isAttack = true
 minRange = 9
 maxRange = 9

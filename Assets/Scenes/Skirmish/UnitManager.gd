@@ -21,8 +21,8 @@ func update_animation(unit: Node3D, animation: String, delay: float = 0, membres
 func update_units() -> void:
 	#Récupère toutes les unités en jeu et les renseigne avec leures positions dans unit_dict
 	unit_dict.clear()
-	for unit in get_children():
-		unit_dict[grid_manager.position_to_adress(unit.position)] = unit
+	for faction in get_children(): for unit in faction.get_children():
+			unit_dict[grid_manager.position_to_adress(unit.position)] = unit
 
 func get_attack_range(unit: Unit) -> Array[Vector2i]:
 	var result: Array[Vector2i] = []
@@ -30,3 +30,8 @@ func get_attack_range(unit: Unit) -> Array[Vector2i]:
 		if capacity.isAttack:
 			result.append(Vector2i(capacity.minRange, capacity.maxRange))
 	return result
+
+func move_unit(unit: Unit, tile: Vector2i) -> void:
+	unit_dict.erase(grid_manager.position_to_adress(unit.position))
+	unit.position = grid_manager.adress_to_position(tile) + Vector3(0,3.125,0)
+	unit_dict[tile] = unit

@@ -6,6 +6,8 @@ class_name GridManager extends Node3D
 @onready var grid_shader: MeshInstance3D = %GridShader
 @onready var tile_database: TileDatabase = %TileData
 @onready var unit_manager: UnitManager = %Units
+@onready var skirmish: Node3D = $".."
+@onready var ui: CanvasLayer = %UI
 @onready var tile_colors: Array[Color] = [
 Color.GREEN, #0: interact
 Color.BLUE, #1: move
@@ -24,13 +26,8 @@ var _shader_material: ShaderMaterial
 var _channels: Array[Array]
 var _dirty_cell: Dictionary[int, bool] #Contient les index des tuiles à mettre à jour
 var _selected_unit #Vector2i ou null
-
-#Test UI, a supprimer
-@onready var label_moral: Label = %Moral
-@onready var label_membre: Label = %Membre
-@onready var label_armure: Label = %Armure
-@onready var icon_info: Sprite2D = %Icon
-
+var cursor_free: bool = true
+var selected_tile #Vector2i ou null
 
 func _ready() -> void:
 	#Initialisation du GridManager
@@ -43,49 +40,89 @@ func _ready() -> void:
 	cursor.render_priority = 1
 
 func _input(event: InputEvent) -> void:
-	#Logique de clic de la souris sur la girlle, ça va être le bordel
+	#Logique de clic de la souris sur la girlle
+	
+	#Clic droit
 	if event.is_action("right_mouse_click") and event.is_pressed():
-		_selected_unit = null
-		cursor.position = Vector3(0,0,0)
-		clear_all_channel()
-		update_highlights()
-
-	if event.is_action("left_mouse_click") and event.is_pressed():
+		
+		#UI bloquant
+		if ui.ui_displayed:
+			ui.hide_action_ui()
+		
+		#Pas d'UI bloquant
+		else:
+			_selected_unit = null
+			clear_all_channel()
+			update_highlights()
+	
+	#Souris en mouvement
+	if InputEventMouseMotion:
 		var address = get_tile_adress_under_mouse()
 		if is_legal_tile(address):
-			cursor.position = adress_to_position(address) + Vector3(0,3.2,0)
-			if unit_manager.unit_dict.has(address):
-				_selected_unit = unit_manager.unit_dict[address]
-				test_ui_unit(_selected_unit)
-				var research: Dictionary[String, FactionTiles] = separate_by_faction(pathfinding(address, _selected_unit.speed, _selected_unit.move_dict))
-				var blue_tiles: Array[Vector2i] = research[""].tiles
-				blue_tiles.append(address)
-				if research.has(_selected_unit.unitFaction):
-					var dar_blue_tiles: Array[Vector2i] = research[_selected_unit.unitFaction].tiles
-					set_higlight(2, dar_blue_tiles)
-				set_higlight(1, blue_tiles)
-				var attack_tiles: Array[Vector2i] = []
-				for tile in blue_tiles:
-					for rng in unit_manager.get_attack_range(_selected_unit):
-						for attack in get_tiles_in_range(tile, rng.x, rng.y):
-							attack_tiles.append(attack)
-				var research_attack: Dictionary[String, FactionTiles] = separate_by_faction(attack_tiles)
-				if research_attack.has(""):
-					set_higlight(4, research_attack[""].tiles)
-					research_attack.erase("")
-					if (research_attack.has(_selected_unit.unitFaction)):
-						research_attack.erase(_selected_unit.unitFaction)
-					for faction in research_attack.values():
-						set_higlight(3, faction.tiles)
-				update_highlights()
-			elif _selected_unit and _channels[1][address_to_index(address)]:
-				unit_manager.unit_dict.erase(position_to_adress(_selected_unit.position))
-				_selected_unit.position = adress_to_position(address) + Vector3(0,3.125,0)
-				unit_manager.unit_dict[address] = _selected_unit
-				_selected_unit = null
-				cursor.position = Vector3(0,0,0)
-				clear_all_channel()
-				update_highlights()
+			if cursor_free: cursor.position = adress_to_position(address) + Vector3(0,3.2,0)
+		else:
+			if cursor_free: cursor.position = Vector3(0,0,0)
+	
+	#Clic gauche
+	if event.is_action("left_mouse_click") and event.is_pressed():
+		var address = get_tile_adress_under_mouse()
+		
+		#Case valide, UI pas bloquant et tour du joueur
+		if is_legal_tile(address) and not ui.ui_displayed and skirmish.player_faction==skirmish.turn_faction:
+			
+			#Unité sélectionnée
+			if _selected_unit:
+				
+				#Case bleue
+				if _channels[1][address_to_index(address)]:
+					select_tile(address)
+					ui.show_action_ui( _selected_unit)
+			
+				#Pas case bleue
+				else:
+					_selected_unit = null
+					clear_all_channel()
+					update_highlights()
+			
+			#Pas d'unité sélectionnée
+			else:
+				
+				#Unité
+				if unit_manager.unit_dict.has(address):
+					
+					#Unité alliée
+					if unit_manager.unit_dict[address].unitFaction == skirmish.player_faction:
+						_selected_unit = unit_manager.unit_dict[address]
+						var research: Dictionary[String, FactionTiles] = separate_by_faction(pathfinding(address, _selected_unit.speed, _selected_unit.move_dict))
+						var blue_tiles: Array[Vector2i] = research[""].tiles
+						blue_tiles.append(address)
+						if research.has(_selected_unit.unitFaction):
+							var dar_blue_tiles: Array[Vector2i] = research[_selected_unit.unitFaction].tiles
+							set_higlight(2, dar_blue_tiles)
+						set_higlight(1, blue_tiles)
+						var attack_tiles: Array[Vector2i] = []
+						for tile in blue_tiles:
+							for rng in unit_manager.get_attack_range(_selected_unit):
+								for attack in get_tiles_in_range(tile, rng.x, rng.y):
+									attack_tiles.append(attack)
+						var research_attack: Dictionary[String, FactionTiles] = separate_by_faction(attack_tiles)
+						if research_attack.has(""):
+							set_higlight(4, research_attack[""].tiles)
+							research_attack.erase("")
+							if (research_attack.has(_selected_unit.unitFaction)):
+								research_attack.erase(_selected_unit.unitFaction)
+							for faction in research_attack.values():
+								set_higlight(3, faction.tiles)
+						update_highlights()
+					
+					#Unité ennemie
+					else:
+						pass
+
+				#Pas unité
+				else:
+					select_tile(address)
+					ui.show_action_ui()
 
 func _setup() -> void:
 	#Mets en place le fonctionnement du shader, il vaudrait mieux ne pas y toucher
@@ -100,6 +137,23 @@ func _setup() -> void:
 	_shader_material = grid_shader.get_active_material(0) as ShaderMaterial
 	_shader_material.set_shader_parameter("color_data_map", _data_texture)
 	_shader_material.set_shader_parameter("map_size", grid_size)
+	update_highlights()
+
+func select_tile(address: Vector2i) -> void:
+	#Sélectionne une addresse valide et bloque le curseur à son emplacement
+	selected_tile = address
+	cursor.position = adress_to_position(address) + Vector3(0,3.2,0)
+	cursor_free = false
+
+func unselect_tile() -> void:
+	#Libère le curseur et et la tuile sélectionnée
+	selected_tile = null
+	cursor_free = true
+
+func unselect_unit() -> void:
+	#Libère l'unité sélectionnée et réinitialise les channels, il faudra éviter de libérer les channels oranges
+	_selected_unit = null
+	clear_all_channel()
 	update_highlights()
 
 func clear_channel(channel_index: int) -> void:
@@ -143,7 +197,12 @@ func update_highlights() -> void:
 		set_tile_color(index_to_adress(index), color)
 	_data_texture.update(_data_image)
 	_dirty_cell.clear()
-		
+
+func wait_selected_unit() -> void:
+	unit_manager.move_unit(_selected_unit, selected_tile)
+	unselect_unit()
+	ui.hide_action_ui()
+
 func get_tile_adress_under_mouse() -> Vector2i:
 	#Tire un Rayon depuis la caméra pour récupérer la tuile en dessous de la souris
 	#renvoie la position si elle existe sinon Vector2i.MIN
@@ -289,9 +348,3 @@ func get_tiles_in_range(origin: Vector2i, maxRange: int, minRange: int = 0) -> A
 		if is_legal_tile(origin+i):
 			result.append(origin+i)
 	return result
-
-func test_ui_unit(unit: Unit) -> void:
-	label_membre.text=str(unit.member)
-	label_armure.text=str(unit.armor)
-	label_moral.text=str(unit.moral*unit.member)
-	icon_info.texture=unit.icon
