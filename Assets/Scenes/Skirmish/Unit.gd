@@ -17,3 +17,5 @@ class_name Unit extends Node3D
 @export var animators: Array[AnimationPlayer]
 @export var capacitie: Array[Capacity]
 @export var icon: Texture2D
+@export var is_active: bool = true
+@export var infocard: Infocard

@@ -11,7 +11,7 @@ var rotate_speed: float = 1.
 var rotate_target: float
 var min_rotation: float = 0
 var max_rotation: float = 90
-var zoomp_speed: float = 3.
+var zoom_speed: float = 3.
 var zoom_target: float
 var min_zoom: float = -40.
 var max_zoom: float = 20.
@@ -58,7 +58,7 @@ func _process(float) -> void:
 	#Calcul des cibles
 	move_target +=  movement_direction * move_speed
 	rotate_target += rotation_direction * rotate_speed
-	zoom_target += zoom_direction * zoomp_speed
+	zoom_target += zoom_direction * zoom_speed
 	zoom_target = clamp(zoom_target, min_zoom, max_zoom)
 	
 	#Déplacement jusqu'aux cibles

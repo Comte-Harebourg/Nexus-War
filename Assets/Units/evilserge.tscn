@@ -1,10 +1,11 @@
 [gd_scene format=4 uid="uid://vtly5hm1clcv"]
 
 [ext_resource type="Script" uid="uid://bkuwqlauim8fa" path="res://Assets/Scenes/Skirmish/Unit.gd" id="1_l5s4t"]
-[ext_resource type="Texture2D" uid="uid://dj0hccm4076k7" path="res://Assets/Sprites/icons/IconsCharMoyen.png" id="2_56xc0"]
+[ext_resource type="Texture2D" uid="uid://dj0hccm4076k7" path="res://Assets/Sprites/Icons/IconsCharMoyen.png" id="2_56xc0"]
 [ext_resource type="Texture2D" uid="uid://d3jr28i8ukwug" path="res://Assets/Models/Unit/Serge_0.png" id="2_n6kwq"]
 [ext_resource type="Texture2D" uid="uid://mvm8cu2bf0is" path="res://Assets/Models/Unit/Serge_1.png" id="3_56xc0"]
 [ext_resource type="Script" uid="uid://b0xkhkjhlcqwl" path="res://Assets/Scenes/Skirmish/capacity.gd" id="4_n6kwq"]
+[ext_resource type="PackedScene" uid="uid://b6ytfg6kxe5lm" path="res://Assets/Scenes/Skirmish/infocard.tscn" id="6_pu8ey"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_unfuf"]
 resource_name = "material_0"
@@ -747,7 +748,7 @@ _data = {
 &"target": SubResource("Animation_0pslw")
 }
 
-[node name="Serge" type="Node3D" unique_id=47402134 node_paths=PackedStringArray("animators", "capacitie")]
+[node name="Serge" type="Node3D" unique_id=47402134 node_paths=PackedStringArray("animators", "capacitie", "infocard")]
 script = ExtResource("1_l5s4t")
 unitName = "EvilSerge"
 unitFaction = "Oromound"
@@ -770,6 +771,7 @@ move_dict = Dictionary[String, float]({
 animators = [NodePath("Member/Member1/AnimationPlayer"), NodePath("Member/Member2/AnimationPlayer"), NodePath("Member/Member3/AnimationPlayer")]
 capacitie = [NodePath("Capacity/Attack")]
 icon = ExtResource("2_56xc0")
+infocard = NodePath("Infocard")
 
 [node name="Member" type="Node3D" parent="." unique_id=7066234]
 
@@ -1290,3 +1292,6 @@ maxRange = 3
 damage = 25
 penetration = 2
 rayon = 1
+
+[node name="Infocard" parent="." unique_id=132897689 instance=ExtResource("6_pu8ey")]
+transform = Transform3D(-10, 0, -1.509958e-06, 0, 10, 0, 1.509958e-06, 0, -10, 0, 12.5, 0)

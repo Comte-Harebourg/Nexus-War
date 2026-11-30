@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://drtscus14x3sr"
-path="res://.godot/imported/IconsAntivhar.png-5d34bcc862dc0d19c9dccc9e7ef11246.ctex"
+path="res://.godot/imported/IconsAntivhar.png-1a078dd023925bc0606592e4eb31f6ce.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sprites/icons/IconsAntivhar.png"
-dest_files=["res://.godot/imported/IconsAntivhar.png-5d34bcc862dc0d19c9dccc9e7ef11246.ctex"]
+source_file="res://Assets/Sprites/Icons/IconsAntivhar.png"
+dest_files=["res://.godot/imported/IconsAntivhar.png-1a078dd023925bc0606592e4eb31f6ce.ctex"]
 
 [params]
 

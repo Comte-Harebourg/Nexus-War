@@ -15,7 +15,7 @@ Color.DARK_BLUE, #2: occupied_move
 Color.RED, #3: occupied_attack
 Color.DARK_RED, #4: attack
 Color.DARK_GREEN, #5: occupied_interact
-Color.ORANGE, #6: move_danger
+Color.ORANGE_RED, #6: move_danger
 Color.DARK_ORANGE #7: attack_danger
 ]
 var grid_size: Vector2i
@@ -40,7 +40,7 @@ func _ready() -> void:
 	cursor.render_priority = 1
 
 func _input(event: InputEvent) -> void:
-	#Logique de clic de la souris sur la girlle
+	#Logique de clic de la souris sur la grille
 	
 	#Clic droit
 	if event.is_action("right_mouse_click") and event.is_pressed():
@@ -50,10 +50,7 @@ func _input(event: InputEvent) -> void:
 			ui.hide_action_ui()
 		
 		#Pas d'UI bloquant
-		else:
-			_selected_unit = null
-			clear_all_channel()
-			update_highlights()
+		else: unselect_unit()
 	
 	#Souris en mouvement
 	if InputEventMouseMotion:
@@ -79,45 +76,30 @@ func _input(event: InputEvent) -> void:
 					ui.show_action_ui( _selected_unit)
 			
 				#Pas case bleue
-				else:
-					_selected_unit = null
-					clear_all_channel()
-					update_highlights()
+				else: unselect_unit()
 			
 			#Pas d'unité sélectionnée
 			else:
 				
 				#Unité
 				if unit_manager.unit_dict.has(address):
+					var unit: Unit = unit_manager.unit_dict[address]
 					
-					#Unité alliée
-					if unit_manager.unit_dict[address].unitFaction == skirmish.player_faction:
-						_selected_unit = unit_manager.unit_dict[address]
-						var research: Dictionary[String, FactionTiles] = separate_by_faction(pathfinding(address, _selected_unit.speed, _selected_unit.move_dict))
-						var blue_tiles: Array[Vector2i] = research[""].tiles
-						blue_tiles.append(address)
-						if research.has(_selected_unit.unitFaction):
-							var dar_blue_tiles: Array[Vector2i] = research[_selected_unit.unitFaction].tiles
-							set_higlight(2, dar_blue_tiles)
-						set_higlight(1, blue_tiles)
-						var attack_tiles: Array[Vector2i] = []
-						for tile in blue_tiles:
-							for rng in unit_manager.get_attack_range(_selected_unit):
-								for attack in get_tiles_in_range(tile, rng.x, rng.y):
-									attack_tiles.append(attack)
-						var research_attack: Dictionary[String, FactionTiles] = separate_by_faction(attack_tiles)
-						if research_attack.has(""):
-							set_higlight(4, research_attack[""].tiles)
-							research_attack.erase("")
-							if (research_attack.has(_selected_unit.unitFaction)):
-								research_attack.erase(_selected_unit.unitFaction)
-							for faction in research_attack.values():
-								set_higlight(3, faction.tiles)
-						update_highlights()
+					#Unité alliée et active
+					if unit.unitFaction == skirmish.player_faction and unit.is_active:
+						_selected_unit = unit
+						show_range(unit)
 					
 					#Unité ennemie
-					else:
-						pass
+					elif unit.unitFaction != skirmish.player_faction:
+						
+						#Danger affiché
+						if unit_manager.danger_units.has(unit): hide_danger(unit)
+						
+						#Danger pas affiché
+						else:
+							show_danger(unit)
+							update_highlights()
 
 				#Pas unité
 				else:
@@ -139,6 +121,55 @@ func _setup() -> void:
 	_shader_material.set_shader_parameter("map_size", grid_size)
 	update_highlights()
 
+func show_range(unit: Unit) -> void:
+	#Affiche sur les channels 0-5 la portée d'une unité depuis l'addresse renseignée
+	var research: Dictionary[String, FactionTiles] = separate_by_faction(pathfinding(unit_manager.unit_dict.find_key(unit), unit))
+	var blue_tiles: Array[Vector2i] = research[""].tiles
+	blue_tiles.append(unit_manager.unit_dict.find_key(unit))
+	if research.has(unit.unitFaction):
+		var dark_blue_tiles: Array[Vector2i] = research[unit.unitFaction].tiles
+		set_higlight(2, dark_blue_tiles)
+	set_higlight(1, blue_tiles)
+	var attack_tiles: Array[Vector2i] = []
+	for tile in blue_tiles:
+		for rng in unit_manager.get_attack_range(unit):
+			for attack in get_tiles_in_range(tile, rng.x, rng.y):
+				attack_tiles.append(attack)
+	var research_attack: Dictionary[String, FactionTiles] = separate_by_faction(attack_tiles)
+	if research_attack.has(""):
+		set_higlight(4, research_attack[""].tiles)
+		research_attack.erase("")
+		if (research_attack.has(unit.unitFaction)):
+			research_attack.erase(unit.unitFaction)
+		for faction in research_attack.values():
+			set_higlight(3, faction.tiles)
+	update_highlights()
+
+func show_danger(unit: Unit) -> void:
+	#Affiche la portée d'attaque d'une unité ennemie à l'addresse renseignée sur les channels 6 et 7
+	#Ne mets pas à jour le shader
+	if not unit_manager.danger_units.has(unit): unit_manager.danger_units.append(unit)
+	var orange_tiles: Array[Vector2i] = pathfinding(unit_manager.unit_dict.find_key(unit), unit)
+	set_higlight(6, orange_tiles)
+	var dark_orange_tiles: Array[Vector2i] = []
+	for tile in orange_tiles:
+		for rng in unit_manager.get_attack_range(unit):
+			for attack in get_tiles_in_range(tile, rng.x, rng.y):
+				dark_orange_tiles.append(attack)
+	set_higlight(7, dark_orange_tiles)
+
+func hide_danger(unit: Unit) -> void:
+	#Cache la portée d'attaque d'une unité ennemie sur les channels 6 et 7 puis mets à jour le danger
+	unit_manager.danger_units.erase(unit)
+	update_danger()
+
+func update_danger() -> void:
+	#Mets à jour l'affichage de la portée de danger des unités sur les channels 6 et 7
+	clear_channel([6,7])
+	for unit in unit_manager.danger_units:
+		show_danger(unit)
+	update_highlights()
+
 func select_tile(address: Vector2i) -> void:
 	#Sélectionne une addresse valide et bloque le curseur à son emplacement
 	selected_tile = address
@@ -153,15 +184,16 @@ func unselect_tile() -> void:
 func unselect_unit() -> void:
 	#Libère l'unité sélectionnée et réinitialise les channels, il faudra éviter de libérer les channels oranges
 	_selected_unit = null
-	clear_all_channel()
+	clear_channel([0,1,2,3,4,5])
 	update_highlights()
 
-func clear_channel(channel_index: int) -> void:
-	#Réinitialise un channel en fonction de son index, ne change pas la couleur
-	for index: int in range(grid_size.x * grid_size.y):
-		if _channels[channel_index][index]:
-			_dirty_cell.set(index, true)
-	_channels[channel_index].fill(false)
+func clear_channel(channel_array: Array[int]) -> void:
+	#Réinitialise les channels aux indexes dans l'array fourni
+	for channel_index in channel_array:
+		for index: int in range(grid_size.x * grid_size.y):
+			if _channels[channel_index][index]:
+				_dirty_cell.set(index, true)
+		_channels[channel_index].fill(false)
 
 func clear_all_channel() -> void:
 	#Réinitialise un channel en fonction de son index, ne change pas la couleur
@@ -276,9 +308,12 @@ func get_move_type(address: Vector2i) -> String:
 	#Renvoie le movetype de la tuile à l'adresse donnée, ne vérifie pas la légalité de l'adresse
 	return tile_database.get_tile(tile_map.mesh_library.get_item_name(tile_map.get_cell_item(Vector3(address.x,0,address.y)))).move_type
 
-func pathfinding(origin: Vector2i, speed: float, move_dict: Dictionary[String, float]) -> Array[Vector2i]:
+func pathfinding(origin: Vector2i, unit: Unit) -> Array[Vector2i]:
 	#Renvoie toutes les adresses atteignables depuis origin (incluse) avec une certaine speed
 	#Le coût d'une case est move_dict[move_type], les types absents de move_dict sont infranchissables
+	var speed: float = unit.speed
+	var move_dict: Dictionary[String, float] = unit.move_dict
+	var faction: String = unit.unitFaction
 	var reachable: Array[Vector2i] = []
 	if not is_legal_tile(origin): return reachable
 	var costs: Dictionary[Vector2i, float] = {origin: 0.0}
@@ -299,6 +334,8 @@ func pathfinding(origin: Vector2i, speed: float, move_dict: Dictionary[String, f
 			if visited.has(neighbor): continue
 			var move_type: String = get_move_type(neighbor)
 			if not move_dict.has(move_type): continue #Terrain infranchissable
+			if unit_manager.unit_dict.has(neighbor): #Faction ennemie
+				if unit_manager.unit_dict[neighbor].unitFaction != faction: continue
 			var new_cost: float = costs[current] + move_dict[move_type]
 			if new_cost > speed: continue
 			if not costs.has(neighbor) or new_cost < costs[neighbor]:

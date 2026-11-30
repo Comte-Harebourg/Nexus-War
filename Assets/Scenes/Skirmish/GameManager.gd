@@ -22,3 +22,6 @@ func _on_end_turn_pressed() -> void:
 	ui.update_faction_ui(turn, turn_faction)
 	ui.hide_action_ui()
 	grid.unselect_unit()
+	units.refresh_units()
+	units.danger_units.clear()
+	grid.update_danger()
