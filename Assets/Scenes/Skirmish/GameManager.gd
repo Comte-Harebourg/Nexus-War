@@ -17,6 +17,10 @@ func _ready() -> void:
 
 func _on_end_turn_pressed() -> void:
 	turn+=1
+	for unit in units.get_child(factions.find(turn_faction)).get_children():
+		print(factions[factions.find(turn_faction)])
+		unit.moral = unit.maxMoral
+		unit.demoralized_member = 0
 	turn_faction=factions[turn%factions.size()-1]
 	player_faction = turn_faction
 	ui.update_faction_ui(turn, turn_faction)

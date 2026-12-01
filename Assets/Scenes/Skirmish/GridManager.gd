@@ -48,6 +48,9 @@ func _input(event: InputEvent) -> void:
 		#UI bloquant
 		if ui.ui_displayed:
 			ui.hide_action_ui()
+			clear_channel([0,1,2,3,4,5])
+			if _selected_unit:
+				show_range(_selected_unit)
 		
 		#Pas d'UI bloquant
 		else: unselect_unit()
@@ -74,6 +77,8 @@ func _input(event: InputEvent) -> void:
 				if _channels[1][address_to_index(address)]:
 					select_tile(address)
 					ui.show_action_ui( _selected_unit)
+					clear_channel([0,1,2,3,4,5])
+					show_attack_range(_selected_unit, [address])
 			
 				#Pas case bleue
 				else: unselect_unit()
@@ -124,14 +129,18 @@ func _setup() -> void:
 func show_range(unit: Unit) -> void:
 	#Affiche sur les channels 0-5 la portée d'une unité depuis l'addresse renseignée
 	var research: Dictionary[String, FactionTiles] = separate_by_faction(pathfinding(unit_manager.unit_dict.find_key(unit), unit))
-	var blue_tiles: Array[Vector2i] = research[""].tiles
-	blue_tiles.append(unit_manager.unit_dict.find_key(unit))
+	var blue_tiles: Array[Vector2i] = [unit_manager.unit_dict.find_key(unit)]
+	if research.has(""): for blue in research[""].tiles: blue_tiles.append(blue)
 	if research.has(unit.unitFaction):
 		var dark_blue_tiles: Array[Vector2i] = research[unit.unitFaction].tiles
 		set_higlight(2, dark_blue_tiles)
 	set_higlight(1, blue_tiles)
+	show_attack_range(unit, blue_tiles)
+
+func show_attack_range(unit: Unit, tiles: Array[Vector2i] = [unit_manager.unit_dict.find_key(unit)]) -> void:
+	#Affiche la portée d'attaque d'une unité depuis sa case actuelle ou les cases fournies
 	var attack_tiles: Array[Vector2i] = []
-	for tile in blue_tiles:
+	for tile in tiles:
 		for rng in unit_manager.get_attack_range(unit):
 			for attack in get_tiles_in_range(tile, rng.x, rng.y):
 				attack_tiles.append(attack)
@@ -146,13 +155,18 @@ func show_range(unit: Unit) -> void:
 	update_highlights()
 
 func show_danger(unit: Unit) -> void:
-	#Affiche la portée d'attaque d'une unité ennemie à l'addresse renseignée sur les channels 6 et 7
+	#Affiche la portée d'une unité ennemie à l'addresse renseignée sur les channels 6 et 7
 	#Ne mets pas à jour le shader
 	if not unit_manager.danger_units.has(unit): unit_manager.danger_units.append(unit)
 	var orange_tiles: Array[Vector2i] = pathfinding(unit_manager.unit_dict.find_key(unit), unit)
 	set_higlight(6, orange_tiles)
+	show_attack_danger(unit, orange_tiles)
+
+func show_attack_danger(unit: Unit, tiles: Array[Vector2i] = [unit_manager.unit_dict.find_key(unit)]) -> void:
+	#Affiche la portée d'une unité ennemie depuis sa position actuelle ou depuis les addresses renseignées
+	#Ne mets pas à jour le shader
 	var dark_orange_tiles: Array[Vector2i] = []
-	for tile in orange_tiles:
+	for tile in tiles:
 		for rng in unit_manager.get_attack_range(unit):
 			for attack in get_tiles_in_range(tile, rng.x, rng.y):
 				dark_orange_tiles.append(attack)
@@ -231,9 +245,28 @@ func update_highlights() -> void:
 	_dirty_cell.clear()
 
 func wait_selected_unit() -> void:
+	#Action Attendre pour l'unité sélectionnée
 	unit_manager.move_unit(_selected_unit, selected_tile)
 	unselect_unit()
 	ui.hide_action_ui()
+
+func button_capacity_1() -> void:
+	#Lance la capacité attachée au bouton d'action 1
+	if _selected_unit: if _selected_unit.capacitie.size()>0:
+			var cap: Capacity = _selected_unit.capacitie[0]
+			print(cap.capacity_name)
+
+func button_capacity_2() -> void:
+	#Lance la capacité attachée au bouton d'action 2
+	if _selected_unit: if _selected_unit.capacitie.size()>1:
+			var cap: Capacity = _selected_unit.capacitie[1]
+			print(cap.capacity_name)
+
+func button_capacity_3() -> void:
+	#Lance la capacité attachée au bouton d'action 3
+	if _selected_unit: if _selected_unit.capacitie.size()>2:
+			var cap: Capacity = _selected_unit.capacitie[2]
+			print(cap.capacity_name)
 
 func get_tile_adress_under_mouse() -> Vector2i:
 	#Tire un Rayon depuis la caméra pour récupérer la tuile en dessous de la souris

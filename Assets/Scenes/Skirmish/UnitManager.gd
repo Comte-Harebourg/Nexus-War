@@ -27,6 +27,7 @@ func update_units() -> void:
 			unit.infocard.update_infocard(unit)
 
 func get_attack_range(unit: Unit) -> Array[Vector2i]:
+	#Renvoie une liste des intervalles de portées des attaques d'une unitée
 	var result: Array[Vector2i] = []
 	for capacity in unit.capacitie:
 		if capacity.isAttack:
@@ -34,11 +35,60 @@ func get_attack_range(unit: Unit) -> Array[Vector2i]:
 	return result
 
 func move_unit(unit: Unit, tile: Vector2i) -> void:
+	#Déplace une unité sur une nouvelle addresse
 	unit_dict.erase(grid_manager.position_to_adress(unit.position))
 	unit.position = grid_manager.adress_to_position(tile) + Vector3(0,3.125,0)
 	unit_dict[tile] = unit
 	unit.is_active = false
 
+func check_victory_conditions() -> bool:
+	#Renvoie True s'il n'y a plus qu'une seule faction avec des membres sinon False
+	return false
+
 func refresh_units() -> void:
+	#Réinitialise l'épuisement de toutes les unités, à optimiser pour ne plus cycler parmi toutes les unités
 	for unit in unit_dict.values():
 		unit.is_active = true
+
+func kill_unit(unit: Unit) -> void:
+	#Supprime une unité de la partie
+	unit_dict.erase(grid_manager.position_to_adress(unit.position))
+	unit.queue_free()
+	check_victory_conditions()
+
+func result_attack(attacker: Unit, defender: Unit, cap: Capacity, counterattack: bool = false) -> int:
+	#Résout une attaque entre une unité attaquante et une unitée défenseuse, couterattack est inutile pour l'instant
+	var damage: int = cap.damage
+	var multi_damage: int
+	var moral_loss: int = 0
+	if cap.penetration < defender.armor: damage /= defender.armor - cap.penetration + 1
+	if cap.isMulticible: damage *= defender.member
+	for i in range(attacker.member - attacker.demoralized_member):
+		multi_damage = damage
+		while multi_damage != 0:
+			if damage < defender.health:
+				defender.health -= damage
+				if damage >= defender.maxHealth * defender.fear_factor: moral_loss += 1
+				multi_damage -= damage if cap.isMulticible else multi_damage
+			else:
+				if defender.member == 1:
+					kill_unit(defender)
+					return moral_loss
+				else:
+					defender.member -= 1
+					moral_loss += 1
+					multi_damage -= defender.health if cap.isMulticible else multi_damage
+					defender.health = defender.maxHealth
+	return moral_loss
+
+func moral_change(unit: Unit, moral: int, is_positive: bool = false) -> void:
+	#Réduit le moral d'une unité du montant donnée ou l'augmente si true en paramètre supplémentaire
+	#Renvoie true si l'unité est encore active sinon false
+	while moral != 0 and unit.demoralized_member != unit.member if is_positive else 0:
+		if moral < unit.maxMoral - unit.moral:
+			unit.moral += moral if is_positive else -moral
+			moral = 0
+		else:
+			unit.demoralized_member += 1 if is_positive else -1
+			moral -= unit.maxMoral - unit.moral
+	if unit.demoralized_member == unit.member: unit.is_active = false

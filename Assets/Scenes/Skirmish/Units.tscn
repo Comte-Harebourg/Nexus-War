@@ -5,3 +5,5 @@
 [node name="Units" type="Node3D" unique_id=1889787664]
 
 [node name="Serge" parent="." unique_id=47402134 instance=ExtResource("1_kggi7")]
+fear_factor = 0.0
+move_dict = Dictionary[String, float]({})

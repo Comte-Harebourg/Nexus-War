@@ -8,11 +8,13 @@ class_name Unit extends Node3D
 @export var maxMember: int
 @export var member: int
 @export var maxHealth: int
-@export var mealth: int
+@export var health: int
 @export var maxArmor: int
 @export var armor: int
 @export var maxMoral: int
 @export var moral: int
+@export var fear_factor: float
+@export var demoralized_member: int = 0
 @export var move_dict: Dictionary[String, float]
 @export var animators: Array[AnimationPlayer]
 @export var capacitie: Array[Capacity]

@@ -301,12 +301,6 @@ layout_mode = 2
 theme_override_fonts/font = ExtResource("12_qqtf1")
 text = "ATTENDRE"
 
-[node name="EndTurn" type="Button" parent="UI/ActionUI" unique_id=1797903730]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_fonts/font = ExtResource("12_qqtf1")
-text = "FIN TOUR"
-
 [node name="Action1" type="Button" parent="UI/ActionUI" unique_id=1644381088]
 unique_name_in_owner = true
 visible = false
@@ -327,6 +321,12 @@ visible = false
 layout_mode = 2
 theme_override_fonts/font = ExtResource("12_qqtf1")
 text = "ACTION 3"
+
+[node name="EndTurn" type="Button" parent="UI/ActionUI" unique_id=1797903730]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("12_qqtf1")
+text = "FIN TOUR"
 
 [node name="Cancel" type="Button" parent="UI/ActionUI" unique_id=713033849]
 unique_name_in_owner = true
@@ -356,5 +356,8 @@ Faction_data = Dictionary[String, ExtResource("12_q6qwg")]({
 })
 
 [connection signal="pressed" from="UI/ActionUI/Wait" to="Grid" method="wait_selected_unit"]
+[connection signal="pressed" from="UI/ActionUI/Action1" to="Grid" method="button_capacity_1"]
+[connection signal="pressed" from="UI/ActionUI/Action2" to="Grid" method="button_capacity_2"]
+[connection signal="pressed" from="UI/ActionUI/Action3" to="Grid" method="button_capacity_3"]
 [connection signal="pressed" from="UI/ActionUI/EndTurn" to="." method="_on_end_turn_pressed"]
 [connection signal="pressed" from="UI/ActionUI/Cancel" to="UI" method="hide_action_ui"]
