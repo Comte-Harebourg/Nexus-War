@@ -16,6 +16,7 @@ bg_color = Color(0.8509804, 0.34117648, 0.3882353, 1)
 border_color = Color(0, 0, 0, 1)
 
 [node name="Infocard" type="Node3D" unique_id=132897689]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, 0, 0)
 script = ExtResource("1_og0ek")
 
 [node name="Main" type="Sprite3D" parent="." unique_id=1363647490]
@@ -77,5 +78,5 @@ offset_bottom = 5.0
 theme_override_styles/background = SubResource("StyleBoxFlat_og0ek")
 theme_override_styles/fill = SubResource("StyleBoxFlat_qxv3q")
 step = 2.857
-value = 100.0
+value = 99.995
 show_percentage = false

@@ -11,7 +11,9 @@ extends Node3D
 func _ready() -> void:
 	for faction in units.get_children():
 		factions.append(faction.name)
+		print("Faction {faction} ajoutée à la partie".format({"faction": faction.name}))
 	turn_faction=factions[turn%factions.size()-1]
+	print("Début du tour {turn} de la faction {faction}".format({"turn": turn, "faction": turn_faction}))
 	player_faction = turn_faction
 	ui.update_faction_ui(turn, turn_faction)
 
@@ -21,7 +23,9 @@ func _on_end_turn_pressed() -> void:
 		print(factions[factions.find(turn_faction)])
 		unit.moral = unit.maxMoral
 		unit.demoralized_member = 0
+		print("Moral de {unit} en {position} rafraichie".format({"unit": unit.unitName, "position": units.unit_dict.find_key(unit)}))
 	turn_faction=factions[turn%factions.size()-1]
+	print("Début du tour {turn} de la faction {faction}".format({"turn": turn, "faction": turn_faction}))
 	player_faction = turn_faction
 	ui.update_faction_ui(turn, turn_faction)
 	ui.hide_action_ui()

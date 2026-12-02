@@ -3,6 +3,7 @@ class_name UnitManager extends Node3D
 @onready var grid_manager: GridManager = %Grid
 @export var unit_dict: Dictionary[Vector2i, Node3D]
 @export var danger_units: Array[Unit] = []
+@export var selected_capacity: Capacity = null
 
 func _ready() -> void:
 	update_units()
@@ -17,6 +18,7 @@ func update_animation(unit: Node3D, animation: String, delay: float = 0, membres
 		if unit.animators[i].has_animation(animation):
 			unit.animators[i].play(animation)
 			unit.animators[i].seek(fmod(i*delay,unit.animators[i].current_animation_length))
+			print("Animation du membre {int} de {unit} en {position} mis à {animation}".format({"unit": unit.unitName, "int": str(i+1), "animation": animation, "position": unit_dict.find_key(unit)}))
 		else: print("Animation {anim} manquante sur le membre {int} de {unit}".format({"anim": animation, "int": str(i+1), "unit": unit.unitName}))
 
 func update_units() -> void:
@@ -26,11 +28,12 @@ func update_units() -> void:
 			unit_dict[grid_manager.position_to_adress(unit.position)] = unit
 			unit.infocard.update_infocard(unit)
 
-func get_attack_range(unit: Unit) -> Array[Vector2i]:
+func get_attack_range(unit: Unit, chosen_capacity: Capacity = null) -> Array[Vector2i]:
 	#Renvoie une liste des intervalles de portées des attaques d'une unitée
+	#Renvoie la portée d'une capacité précise si fournie
 	var result: Array[Vector2i] = []
 	for capacity in unit.capacitie:
-		if capacity.isAttack:
+		if capacity.isAttack and (capacity == chosen_capacity or not chosen_capacity):
 			result.append(Vector2i(capacity.minRange, capacity.maxRange))
 	return result
 
@@ -52,12 +55,14 @@ func refresh_units() -> void:
 
 func kill_unit(unit: Unit) -> void:
 	#Supprime une unité de la partie
+	print("L'unité {unit} en {position} a été tuée".format({"unit": unit.unitName, "position": unit_dict.find_key(unit)}))
 	unit_dict.erase(grid_manager.position_to_adress(unit.position))
 	unit.queue_free()
 	check_victory_conditions()
 
 func result_attack(attacker: Unit, defender: Unit, cap: Capacity, counterattack: bool = false) -> int:
 	#Résout une attaque entre une unité attaquante et une unitée défenseuse, couterattack est inutile pour l'instant
+	print("L'unité {attacker} en {attack_pos} a attaquée {defender} en {defend_pos}".format({"attacker": attacker.unitName, "defender": defender.unitName, "attack_pos": unit_dict.find_key(attacker), "defend_pos": unit_dict.find_key(defender)}))
 	var damage: int = cap.damage
 	var multi_damage: int
 	var moral_loss: int = 0
@@ -84,7 +89,7 @@ func result_attack(attacker: Unit, defender: Unit, cap: Capacity, counterattack:
 func moral_change(unit: Unit, moral: int, is_positive: bool = false) -> void:
 	#Réduit le moral d'une unité du montant donnée ou l'augmente si true en paramètre supplémentaire
 	#Renvoie true si l'unité est encore active sinon false
-	while moral != 0 and unit.demoralized_member != unit.member if is_positive else 0:
+	while moral != 0 and unit.demoralized_member != (unit.member if is_positive else 0):
 		if moral < unit.maxMoral - unit.moral:
 			unit.moral += moral if is_positive else -moral
 			moral = 0

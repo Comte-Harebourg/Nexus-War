@@ -38,7 +38,7 @@ func save_level() -> void:
 	var path: String = _get_level_file(level_index)
 	var err: Error = ResourceSaver.save(level, path)
 	if err == OK:
-		print("Level sauvegardé avec succès : ", path)
+		print("Level sauvegardé avec succès : {path}".format({"path": path}))
 	else:
 		push_error("Échec de la sauvegarde (code %d) : %s" % [err, path])
 
@@ -50,7 +50,7 @@ func load_level(index) -> void:
 		return
 	level = ResourceLoader.load(path) as SavedLevel
 	if level:
-		print("Level chargé avec succès")
+		print("Level {index} chargé avec succès".format({"index": index}))
 		load_tilemap()
 		load_units()
 
@@ -70,7 +70,6 @@ func load_tilemap() -> void:
 
 func load_units() -> void:
 	pass
-	
 
 func clear_level() -> void:
 	#Retire la Gridmap

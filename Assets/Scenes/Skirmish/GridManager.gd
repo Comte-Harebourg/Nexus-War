@@ -28,6 +28,8 @@ var _dirty_cell: Dictionary[int, bool] #Contient les index des tuiles à mettre 
 var _selected_unit #Vector2i ou null
 var cursor_free: bool = true
 var selected_tile #Vector2i ou null
+var capacity_targeting #Vector2i ou null
+var test #Vector2i ou null
 
 func _ready() -> void:
 	#Initialisation du GridManager
@@ -49,8 +51,15 @@ func _input(event: InputEvent) -> void:
 		if ui.ui_displayed:
 			ui.hide_action_ui()
 			clear_channel([0,1,2,3,4,5])
+			unselect_tile()
 			if _selected_unit:
 				show_range(_selected_unit)
+		
+		elif capacity_targeting:
+			ui.show_action_ui( _selected_unit)
+			clear_channel([0,1,2,3,4,5])
+			show_attack_range(_selected_unit, [selected_tile])
+			unit_manager.selected_capacity = null
 		
 		#Pas d'UI bloquant
 		else: unselect_unit()
@@ -59,9 +68,13 @@ func _input(event: InputEvent) -> void:
 	if InputEventMouseMotion:
 		var address = get_tile_adress_under_mouse()
 		if is_legal_tile(address):
-			if cursor_free: cursor.position = adress_to_position(address) + Vector3(0,3.2,0)
+			if cursor_free:
+				cursor.position = adress_to_position(address) + Vector3(0,3.2,0)
+				ui.show_tile_ui(get_tile_type(address))
 		else:
-			if cursor_free: cursor.position = Vector3(0,0,0)
+			if cursor_free:
+				cursor.position = Vector3(0,0,0)
+				ui.hide_tile_ui()
 	
 	#Clic gauche
 	if event.is_action("left_mouse_click") and event.is_pressed():
@@ -79,8 +92,21 @@ func _input(event: InputEvent) -> void:
 					ui.show_action_ui( _selected_unit)
 					clear_channel([0,1,2,3,4,5])
 					show_attack_range(_selected_unit, [address])
-			
-				#Pas case bleue
+
+				 #Case rouge
+				elif _channels[3][address_to_index(address)]:
+					
+					#Capacité sélectionnée, attaque
+					if unit_manager.selected_capacity: if unit_manager.selected_capacity.isAttack:
+							unit_manager.moral_change(unit_manager.unit_dict[address], 
+							unit_manager.result_attack(_selected_unit, unit_manager.unit_dict[address], unit_manager.selected_capacity))
+							if unit_manager.unit_dict.has(address): unit_manager.unit_dict[address].infocard.update_infocard()
+							if _selected_unit:
+								_selected_unit.infocard.update_infocard()
+								wait_selected_unit()
+							
+
+				#Pas case bleue ou case rouge
 				else: unselect_unit()
 			
 			#Pas d'unité sélectionnée
@@ -137,11 +163,12 @@ func show_range(unit: Unit) -> void:
 	set_higlight(1, blue_tiles)
 	show_attack_range(unit, blue_tiles)
 
-func show_attack_range(unit: Unit, tiles: Array[Vector2i] = [unit_manager.unit_dict.find_key(unit)]) -> void:
+func show_attack_range(unit: Unit, tiles: Array[Vector2i] = [unit_manager.unit_dict.find_key(unit)], capacity: Capacity = null) -> void:
 	#Affiche la portée d'attaque d'une unité depuis sa case actuelle ou les cases fournies
+	#Affiche la portée de la capacité d'attaque fournie ou de toutes ses attaques
 	var attack_tiles: Array[Vector2i] = []
 	for tile in tiles:
-		for rng in unit_manager.get_attack_range(unit):
+		for rng in unit_manager.get_attack_range(unit, capacity):
 			for attack in get_tiles_in_range(tile, rng.x, rng.y):
 				attack_tiles.append(attack)
 	var research_attack: Dictionary[String, FactionTiles] = separate_by_faction(attack_tiles)
@@ -189,17 +216,21 @@ func select_tile(address: Vector2i) -> void:
 	selected_tile = address
 	cursor.position = adress_to_position(address) + Vector3(0,3.2,0)
 	cursor_free = false
+	print("Tuile {selected_tile} sélectionnée".format({"selected_tile": selected_tile}))
 
 func unselect_tile() -> void:
-	#Libère le curseur et et la tuile sélectionnée
+	#Libère le curseur et et la tuile sélectionnée, à surveiller car plusieurs appels inutiles
+	if selected_tile: print("Tuile {selected_tile} désélectionnée".format({"selected_tile": selected_tile}))
 	selected_tile = null
 	cursor_free = true
 
 func unselect_unit() -> void:
 	#Libère l'unité sélectionnée et réinitialise les channels, il faudra éviter de libérer les channels oranges
+	if _selected_unit: print("{_selected_unit} en {position} désélectionnée".format({"_selected_unit": _selected_unit.unitName, "position": unit_manager.unit_dict.find_key(_selected_unit)}))
 	_selected_unit = null
 	clear_channel([0,1,2,3,4,5])
 	update_highlights()
+	unselect_tile()
 
 func clear_channel(channel_array: Array[int]) -> void:
 	#Réinitialise les channels aux indexes dans l'array fourni
@@ -245,28 +276,45 @@ func update_highlights() -> void:
 	_dirty_cell.clear()
 
 func wait_selected_unit() -> void:
-	#Action Attendre pour l'unité sélectionnée
+	#Action Attendre pour l'unité sélectionné
+	print("{_selected_unit} s'est déplacé de {start} à {end}".format({"_selected_unit": _selected_unit.unitName, "start": unit_manager.unit_dict.find_key(_selected_unit), "end": selected_tile}))
 	unit_manager.move_unit(_selected_unit, selected_tile)
 	unselect_unit()
 	ui.hide_action_ui()
+	unselect_tile()
 
 func button_capacity_1() -> void:
 	#Lance la capacité attachée au bouton d'action 1
-	if _selected_unit: if _selected_unit.capacitie.size()>0:
+	if _selected_unit and selected_tile: if _selected_unit.capacitie.size()>0:
 			var cap: Capacity = _selected_unit.capacitie[0]
 			print(cap.capacity_name)
+			capacity_targeting = true
+			clear_channel([0,1,2,3,4,5])
+			show_attack_range(_selected_unit, [selected_tile], cap)
+			ui.hide_action_ui()
+			unit_manager.selected_capacity = cap
 
 func button_capacity_2() -> void:
 	#Lance la capacité attachée au bouton d'action 2
 	if _selected_unit: if _selected_unit.capacitie.size()>1:
 			var cap: Capacity = _selected_unit.capacitie[1]
 			print(cap.capacity_name)
+			capacity_targeting = true
+			clear_channel([0,1,2,3,4,5])
+			show_attack_range(_selected_unit, [selected_tile], cap)
+			ui.hide_action_ui()
+			unit_manager.selected_capacity = cap
 
 func button_capacity_3() -> void:
 	#Lance la capacité attachée au bouton d'action 3
 	if _selected_unit: if _selected_unit.capacitie.size()>2:
 			var cap: Capacity = _selected_unit.capacitie[2]
 			print(cap.capacity_name)
+			capacity_targeting = true
+			clear_channel([0,1,2,3,4,5])
+			show_attack_range(_selected_unit, [selected_tile], cap)
+			ui.hide_action_ui()
+			unit_manager.selected_capacity = cap
 
 func get_tile_adress_under_mouse() -> Vector2i:
 	#Tire un Rayon depuis la caméra pour récupérer la tuile en dessous de la souris
@@ -336,6 +384,10 @@ func get_neigbhors(origin: Vector2i) -> Array[Vector2i]:
 	for address in directions:
 		if is_legal_tile(address): neigbhors.append(address)
 	return neigbhors
+
+func get_tile_type(address: Vector2i) -> String:
+	#Renvoie le nom de la tuile à l'adresse donnée, ne vérifie pas la légalité de l'adresse
+		return tile_map.mesh_library.get_item_name(tile_map.get_cell_item(Vector3(address.x,0,address.y)))
 
 func get_move_type(address: Vector2i) -> String:
 	#Renvoie le movetype de la tuile à l'adresse donnée, ne vérifie pas la légalité de l'adresse

@@ -1294,4 +1294,4 @@ penetration = 2
 rayon = 1
 
 [node name="Infocard" parent="." unique_id=132897689 instance=ExtResource("6_pu8ey")]
-transform = Transform3D(-10, 0, -1.509958e-06, 0, 10, 0, 1.509958e-06, 0, -10, 0, 12.5, 0)
+transform = Transform3D(-10, 0, -1.509958e-06, 0, 10, 0, 1.509958e-06, 0, -10, 0, 8.75, 0)

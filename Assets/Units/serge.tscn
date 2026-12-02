@@ -1306,4 +1306,4 @@ damage = 50
 rayon = 1
 
 [node name="Infocard" parent="." unique_id=132897689 instance=ExtResource("6_1h1je")]
-transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, 12.5, 0)
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, 8.75, 0)

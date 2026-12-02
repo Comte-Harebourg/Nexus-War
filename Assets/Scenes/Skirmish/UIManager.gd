@@ -9,6 +9,12 @@ extends CanvasLayer
 @onready var end_turn_button: Button = %EndTurn
 @onready var action_buttons: Array[Button] = [%Action1, %Action2, %Action3]
 @onready var grid: GridManager = %Grid
+@onready var tile_ui: NinePatchRect = %TileUI
+@onready var tile_label: Label = %TileLabel
+@onready var cover_list: Array[TextureRect] = [%CoverIcon1, %CoverIcon2, %CoverIcon3, %CoverIcon4, %CoverIcon5]
+@onready var tile_data: TileDatabase = %TileData
+@export var positive_cover_colors: Array[Color] = [Color(0.467, 0.467, 1.0, 1.0), Color(0.337, 0.337, 1.0, 1.0)]
+@export var negative_cover_colors: Array[Color] = [Color(1.0, 0.467, 0.467, 1.0), Color(1.0, 0.337, 0.337, 1.0)]
 
 func update_faction_ui(turn: int, faction: String) -> void:
 	#Mets à jour l'UI de Faction avec le nombre de tour et l'icone de faction
@@ -32,4 +38,16 @@ func hide_action_ui() -> void:
 	wait_button.visible = false
 	for button in action_buttons: button.visible = false
 	ui_displayed = false
-	grid.unselect_tile()
+
+func show_tile_ui(tile: String) -> void:
+	#Affiche l'ui de tuile en fonction d'une tuile fournie
+	var cover = tile_data.get_tile(tile).cover
+	var colors: Array[Color] = positive_cover_colors if cover >= 0 else negative_cover_colors
+	if cover: for i in range(cover_list.size()):
+			if i < abs(cover): cover_list[i].material.set_shader_parameter("output_palette_array", colors)
+			else: cover_list[i].material.set_shader_parameter("output_palette_array", cover_list[i].material.get_shader_parameter("input_palette_array"))
+	tile_label.text = tile.to_upper()
+	tile_ui.visible = true
+
+func hide_tile_ui() -> void:
+	tile_ui.visible = false

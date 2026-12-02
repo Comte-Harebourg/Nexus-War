@@ -17,6 +17,8 @@
 [ext_resource type="Script" uid="uid://7cy8hmhhbft7" path="res://Assets/Scenes/Skirmish/FactionDatabase.gd" id="11_t8i2m"]
 [ext_resource type="Script" uid="uid://baed7i5uyhlyg" path="res://Assets/Scenes/Skirmish/Faction.gd" id="12_q6qwg"]
 [ext_resource type="FontFile" uid="uid://cjr3foxra8cah" path="res://Assets/Sprites/NexusFont.png" id="12_qqtf1"]
+[ext_resource type="Shader" uid="uid://duvxld3omqgyx" path="res://addons/eye_dropper/eye_dropper.gdshader" id="13_4sbg3"]
+[ext_resource type="Texture2D" uid="uid://dc3n3sqt50ha1" path="res://Assets/Sprites/UI/Cover.png" id="13_fabo0"]
 [ext_resource type="Texture2D" uid="uid://cef4wqspvxpui" path="res://Assets/Sprites/faction/IconOromound.png" id="16_lbmkw"]
 [ext_resource type="Texture2D" uid="uid://byded4ik0tf5e" path="res://Assets/Sprites/faction/IconSeranna.png" id="17_qqtf1"]
 
@@ -101,6 +103,36 @@ void fragment() {
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_qqtf1"]
 shader = SubResource("Shader_7ct1x")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4sbg3"]
+shader = ExtResource("13_4sbg3")
+shader_parameter/palette_array_size = 2
+shader_parameter/input_palette_array = PackedColorArray(0.46666667, 0.46666667, 0.46666667, 1, 0.3372549, 0.3372549, 0.3372549, 1)
+shader_parameter/output_palette_array = PackedColorArray(0.46666667, 0.46666667, 0.46666667, 1, 0.3372549, 0.3372549, 0.3372549, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2djc8"]
+shader = ExtResource("13_4sbg3")
+shader_parameter/palette_array_size = 2
+shader_parameter/input_palette_array = PackedColorArray(0.46666667, 0.46666667, 0.46666667, 1, 0.3372549, 0.3372549, 0.3372549, 1)
+shader_parameter/output_palette_array = PackedColorArray(0.46666667, 0.46666667, 0.46666667, 1, 0.3372549, 0.3372549, 0.3372549, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_npb3f"]
+shader = ExtResource("13_4sbg3")
+shader_parameter/palette_array_size = 2
+shader_parameter/input_palette_array = PackedColorArray(0.46666667, 0.46666667, 0.46666667, 1, 0.3372549, 0.3372549, 0.3372549, 1)
+shader_parameter/output_palette_array = PackedColorArray(0.46666667, 0.46666667, 0.46666667, 1, 0.3372549, 0.3372549, 0.3372549, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7to6b"]
+shader = ExtResource("13_4sbg3")
+shader_parameter/palette_array_size = 2
+shader_parameter/input_palette_array = PackedColorArray(0.46666667, 0.46666667, 0.46666667, 1, 0.3372549, 0.3372549, 0.3372549, 1)
+shader_parameter/output_palette_array = PackedColorArray(0.46666667, 0.46666667, 0.46666667, 1, 0.3372549, 0.3372549, 0.3372549, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_gk0jg"]
+shader = ExtResource("13_4sbg3")
+shader_parameter/palette_array_size = 2
+shader_parameter/input_palette_array = PackedColorArray(0.46666667, 0.46666667, 0.46666667, 1, 0.3372549, 0.3372549, 0.3372549, 1)
+shader_parameter/output_palette_array = PackedColorArray(0.46666667, 0.46666667, 0.46666667, 1, 0.3372549, 0.3372549, 0.3372549, 1)
 
 [sub_resource type="Resource" id="Resource_gvruc"]
 script = ExtResource("7_aqako")
@@ -270,6 +302,16 @@ patch_margin_top = 20
 patch_margin_right = 20
 patch_margin_bottom = 20
 
+[node name="TurnNumber" type="Label" parent="UI/FactionUI" unique_id=468208927]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 120.0
+offset_top = 19.0
+offset_right = 192.0
+offset_bottom = 42.0
+theme_override_fonts/font = ExtResource("12_qqtf1")
+text = "TOUR 0"
+
 [node name="FactionIcon" type="TextureRect" parent="UI/FactionUI" unique_id=1393740419]
 unique_name_in_owner = true
 layout_mode = 0
@@ -277,16 +319,6 @@ offset_left = 20.0
 offset_top = 20.0
 offset_right = 110.0
 offset_bottom = 110.0
-
-[node name="TurnNumber" type="Label" parent="UI/FactionUI" unique_id=468208927]
-unique_name_in_owner = true
-layout_mode = 0
-offset_left = 120.0
-offset_top = 20.0
-offset_right = 192.0
-offset_bottom = 43.0
-theme_override_fonts/font = ExtResource("12_qqtf1")
-text = "TOUR 0"
 
 [node name="ActionUI" type="VBoxContainer" parent="UI" unique_id=95020740]
 unique_name_in_owner = true
@@ -333,6 +365,79 @@ unique_name_in_owner = true
 layout_mode = 2
 theme_override_fonts/font = ExtResource("12_qqtf1")
 text = "ANNULER"
+
+[node name="TileUI" type="NinePatchRect" parent="UI" unique_id=853705429]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_qqtf1")
+offset_left = 10.0
+offset_top = 553.0
+offset_right = 189.0
+offset_bottom = 638.0
+texture = ExtResource("10_s2r0o")
+patch_margin_left = 20
+patch_margin_top = 20
+patch_margin_right = 20
+patch_margin_bottom = 20
+
+[node name="TileLabel" type="Label" parent="UI/TileUI" unique_id=77682771]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 160.0
+offset_bottom = 43.0
+theme_override_fonts/font = ExtResource("12_qqtf1")
+text = "TILENAME"
+
+[node name="CoverIcon1" type="TextureRect" parent="UI/TileUI" unique_id=1902975085]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_4sbg3")
+layout_mode = 0
+offset_left = 22.0
+offset_top = 39.0
+offset_right = 46.0
+offset_bottom = 65.0
+texture = ExtResource("13_fabo0")
+
+[node name="CoverIcon2" type="TextureRect" parent="UI/TileUI" unique_id=1062754920]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_2djc8")
+layout_mode = 0
+offset_left = 50.0
+offset_top = 39.0
+offset_right = 74.0
+offset_bottom = 65.0
+texture = ExtResource("13_fabo0")
+
+[node name="CoverIcon3" type="TextureRect" parent="UI/TileUI" unique_id=1298666979]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_npb3f")
+layout_mode = 0
+offset_left = 78.0
+offset_top = 39.0
+offset_right = 102.0
+offset_bottom = 65.0
+texture = ExtResource("13_fabo0")
+
+[node name="CoverIcon4" type="TextureRect" parent="UI/TileUI" unique_id=1973231757]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_7to6b")
+layout_mode = 0
+offset_left = 106.0
+offset_top = 39.0
+offset_right = 130.0
+offset_bottom = 65.0
+texture = ExtResource("13_fabo0")
+
+[node name="CoverIcon5" type="TextureRect" parent="UI/TileUI" unique_id=986749923]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_gk0jg")
+layout_mode = 0
+offset_left = 134.0
+offset_top = 39.0
+offset_right = 158.0
+offset_bottom = 65.0
+texture = ExtResource("13_fabo0")
 
 [node name="TileData" type="Node" parent="." unique_id=2050932527]
 unique_name_in_owner = true
