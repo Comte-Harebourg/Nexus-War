@@ -16,6 +16,7 @@ func _ready() -> void:
 	print("Début du tour {turn} de la faction {faction}".format({"turn": turn, "faction": turn_faction}))
 	player_faction = turn_faction
 	ui.update_faction_ui(turn, turn_faction)
+	ui.change_ui_colors(turn_faction)
 
 func _on_end_turn_pressed() -> void:
 	turn+=1
@@ -33,3 +34,4 @@ func _on_end_turn_pressed() -> void:
 	units.refresh_units()
 	units.danger_units.clear()
 	grid.update_danger()
+	ui.change_ui_colors(turn_faction)

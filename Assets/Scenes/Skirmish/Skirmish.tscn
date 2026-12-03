@@ -84,25 +84,11 @@ size = Vector2(6.25, 6.25)
 [sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
 size = Vector3(100000, 0.1, 100000)
 
-[sub_resource type="Shader" id="Shader_7ct1x"]
-code = "shader_type canvas_item;
-
-void vertex() {
-	// Called for every vertex the material is visible on.
-}
-
-void fragment() {
-	// Called for every pixel the material is visible on.
-}
-
-//void light() {
-//	// Called for every pixel for every light affecting the CanvasItem.
-//	// Uncomment to replace the default light processing function with this one.
-//}
-"
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_qqtf1"]
-shader = SubResource("Shader_7ct1x")
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4i0y2"]
+shader = ExtResource("13_4sbg3")
+shader_parameter/palette_array_size = 2
+shader_parameter/input_palette_array = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+shader_parameter/output_palette_array = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_4sbg3"]
 shader = ExtResource("13_4sbg3")
@@ -174,6 +160,7 @@ script = ExtResource("12_q6qwg")
 FactionName = "Aberrion"
 PrimaryColor = Color(0.14117648, 0.31764707, 0.54901963, 1)
 SecondaryColor = Color(0.38431373, 0.49019608, 0.5921569, 1)
+BackColor = Color(0.08235294, 0.19215687, 0.3372549, 1)
 FactionIcon = ExtResource("11_m3ocu")
 metadata/_custom_type_script = "uid://baed7i5uyhlyg"
 
@@ -182,6 +169,7 @@ script = ExtResource("12_q6qwg")
 FactionName = "Oromound"
 PrimaryColor = Color(0.21568628, 0.3019608, 0.16470589, 1)
 SecondaryColor = Color(0.84313726, 0.9490196, 0.72156864, 1)
+BackColor = Color(0.11372549, 0.16078432, 0.08627451, 1)
 FactionIcon = ExtResource("16_lbmkw")
 metadata/_custom_type_script = "uid://baed7i5uyhlyg"
 
@@ -190,6 +178,7 @@ script = ExtResource("12_q6qwg")
 FactionName = "Seranna"
 PrimaryColor = Color(0.654902, 0.5764706, 0.3529412, 1)
 SecondaryColor = Color(0.25490198, 0.24313726, 0.2, 1)
+BackColor = Color(0.4509804, 0.40392157, 0.2509804, 1)
 FactionIcon = ExtResource("17_qqtf1")
 metadata/_custom_type_script = "uid://baed7i5uyhlyg"
 
@@ -291,7 +280,8 @@ unique_name_in_owner = true
 script = ExtResource("10_fabo0")
 
 [node name="FactionUI" type="NinePatchRect" parent="UI" unique_id=1745924713]
-material = SubResource("ShaderMaterial_qqtf1")
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_4i0y2")
 offset_left = 10.0
 offset_top = 10.0
 offset_right = 245.0
@@ -368,7 +358,7 @@ text = "ANNULER"
 
 [node name="TileUI" type="NinePatchRect" parent="UI" unique_id=853705429]
 unique_name_in_owner = true
-material = SubResource("ShaderMaterial_qqtf1")
+material = SubResource("ShaderMaterial_4i0y2")
 offset_left = 10.0
 offset_top = 553.0
 offset_right = 189.0

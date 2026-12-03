@@ -4,6 +4,7 @@ extends CanvasLayer
 @onready var faction_icon: TextureRect = %FactionIcon
 @onready var turn_number: Label = %TurnNumber
 @onready var faction_data: FactionDatabase = %FactionData
+@onready var faction_ui: NinePatchRect = %FactionUI
 @onready var action_ui: VBoxContainer = %ActionUI
 @onready var wait_button: Button = %Wait
 @onready var end_turn_button: Button = %EndTurn
@@ -50,4 +51,10 @@ func show_tile_ui(tile: String) -> void:
 	tile_ui.visible = true
 
 func hide_tile_ui() -> void:
+	#Cache l'ui des tuiles
 	tile_ui.visible = false
+
+func change_ui_colors(faction: String) -> void:
+	#Change al couleur de l'ui pour s'accorder à une faction donnée en paramètre
+	faction_ui.material.set_shader_parameter("output_palette_array", [faction_data.get_faction_colors(faction)[2],faction_data.get_faction_colors(faction)[1]])
+	tile_ui.material.set_shader_parameter("output_palette_array", [faction_data.get_faction_colors(faction)[2],faction_data.get_faction_colors(faction)[1]])

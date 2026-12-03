@@ -4,6 +4,7 @@ class_name UnitManager extends Node3D
 @export var unit_dict: Dictionary[Vector2i, Node3D]
 @export var danger_units: Array[Unit] = []
 @export var selected_capacity: Capacity = null
+@onready var faction_data: FactionDatabase = %FactionData
 
 func _ready() -> void:
 	update_units()
@@ -26,7 +27,7 @@ func update_units() -> void:
 	unit_dict.clear()
 	for faction in get_children(): for unit in faction.get_children():
 			unit_dict[grid_manager.position_to_adress(unit.position)] = unit
-			unit.infocard.update_infocard(unit)
+			unit.infocard.update_infocard(danger_units.has(unit), unit, faction_data.get_faction_colors(unit.unitFaction)[0], faction_data.get_faction_colors(unit.unitFaction)[2])
 
 func get_attack_range(unit: Unit, chosen_capacity: Capacity = null) -> Array[Vector2i]:
 	#Renvoie une liste des intervalles de portées des attaques d'une unitée
@@ -57,6 +58,7 @@ func kill_unit(unit: Unit) -> void:
 	#Supprime une unité de la partie
 	print("L'unité {unit} en {position} a été tuée".format({"unit": unit.unitName, "position": unit_dict.find_key(unit)}))
 	unit_dict.erase(grid_manager.position_to_adress(unit.position))
+	danger_units.erase(unit) #Potentiel bug, à tester
 	unit.queue_free()
 	check_victory_conditions()
 

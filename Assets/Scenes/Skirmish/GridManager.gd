@@ -5,6 +5,7 @@ class_name GridManager extends Node3D
 @onready var cursor: AnimatedSprite3D = %Cursor
 @onready var grid_shader: MeshInstance3D = %GridShader
 @onready var tile_database: TileDatabase = %TileData
+@onready var faction_data: FactionDatabase = %FactionData
 @onready var unit_manager: UnitManager = %Units
 @onready var skirmish: Node3D = $".."
 @onready var ui: CanvasLayer = %UI
@@ -184,6 +185,7 @@ func show_attack_range(unit: Unit, tiles: Array[Vector2i] = [unit_manager.unit_d
 func show_danger(unit: Unit) -> void:
 	#Affiche la portée d'une unité ennemie à l'addresse renseignée sur les channels 6 et 7
 	#Ne mets pas à jour le shader
+	unit.infocard.update_infocard(true)
 	if not unit_manager.danger_units.has(unit): unit_manager.danger_units.append(unit)
 	var orange_tiles: Array[Vector2i] = pathfinding(unit_manager.unit_dict.find_key(unit), unit)
 	set_higlight(6, orange_tiles)
@@ -201,6 +203,7 @@ func show_attack_danger(unit: Unit, tiles: Array[Vector2i] = [unit_manager.unit_
 
 func hide_danger(unit: Unit) -> void:
 	#Cache la portée d'attaque d'une unité ennemie sur les channels 6 et 7 puis mets à jour le danger
+	unit.infocard.update_infocard(false)
 	unit_manager.danger_units.erase(unit)
 	update_danger()
 
