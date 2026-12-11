@@ -80,10 +80,10 @@ int compare_floats(float a, float b) {
  */
 bool color_is_approx_equal(vec4 a, vec4 b) {
 	if (
-	    a.r >= b.r - 0.001 && a.r <= b.r + 0.001 &&
-	    a.g >= b.g - 0.001 && a.g <= b.g + 0.001 &&
-	    a.b >= b.b - 0.001 && a.b <= b.b + 0.001 && 
-	    a.a >= b.a - 0.001 && a.a <= b.a + 0.001
+		a.r >= b.r - 0.001 && a.r <= b.r + 0.001 &&
+		a.g >= b.g - 0.001 && a.g <= b.g + 0.001 &&
+		a.b >= b.b - 0.001 && a.b <= b.b + 0.001 && 
+		a.a >= b.a - 0.001 && a.a <= b.a + 0.001
 	) {
 		return true;
 	}

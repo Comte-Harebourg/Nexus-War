@@ -4,6 +4,8 @@ extends Node3D
 const LEVEL_PATH: String = "res://Assets/Levels/" #Chemin du fichier des levels
 @onready var tile_map: GridMap = %TileMap
 @onready var grid: Node3D = %Grid
+@onready var unit_database: UnitDatabase = %UnitData
+@onready var unit_manager: UnitManager = %Units
 @export var level_index: int = 0
 var level: SavedLevel
 
@@ -35,6 +37,8 @@ func save_level() -> void:
 			"rotation": tile_map.get_cell_item_orientation(cell)
 		})
 	level.grid_dict = grid_dict
+	level.unit_dict = [{"id": "0", "position": Vector2i(-1,-5), "rotation": 0},
+						{"id": "1", "position": Vector2i(0,4), "rotation": 0}]
 	var path: String = _get_level_file(level_index)
 	var err: Error = ResourceSaver.save(level, path)
 	if err == OK:
@@ -69,7 +73,14 @@ func load_tilemap() -> void:
 		)
 
 func load_units() -> void:
-	pass
+	for unit_data in level.unit_dict:
+		var unit_instance = unit_database.get_unit(unit_data["id"]).instantiate()
+		var unit: Unit = unit_instance.get_script().get_unit_script()
+		for stat in unit_data.keys():
+			if stat not in ["id","position","rotation"]: unit.set_stat(stat, unit_data[stat])
+		var faction: String = unit.unitFaction
+		if unit_manager.find_child(faction):
+			unit_manager.find_child(faction).add_child(unit_instance)
 
 func clear_level() -> void:
 	#Retire la Gridmap
