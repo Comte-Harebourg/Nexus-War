@@ -119,8 +119,7 @@ func _input(event: InputEvent) -> void:
 					
 					#Unité alliée et active
 					if unit.unitFaction == skirmish.player_faction and unit.is_active:
-						_selected_unit = unit
-						show_range(unit)
+						select_unit(unit)
 					
 					#Unité ennemie
 					elif unit.unitFaction != skirmish.player_faction:
@@ -226,6 +225,12 @@ func unselect_tile() -> void:
 	if selected_tile: print("Tuile {selected_tile} désélectionnée".format({"selected_tile": selected_tile}))
 	selected_tile = null
 	cursor_free = true
+
+func select_unit(unit: Unit) -> void:
+	#Sélectionne l'unité donnée en paramètre et affiche sa portée
+	print("{_selected_unit} en {position} sélectionnée".format({"_selected_unit": unit.unitName, "position": unit_manager.unit_dict.find_key(unit)}))
+	_selected_unit = unit
+	show_range(unit)
 
 func unselect_unit() -> void:
 	#Libère l'unité sélectionnée et réinitialise les channels, il faudra éviter de libérer les channels oranges

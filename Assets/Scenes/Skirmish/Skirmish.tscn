@@ -232,9 +232,13 @@ metadata/_aseprite_wizard_config_ = {
 }
 metadata/_aseprite_wizard_source_file_hash_ = "a0a698ae1fc2c622d6acd6838ce1eac6"
 
-[node name="Units" type="Node3D" parent="." unique_id=1631134596]
+[node name="Units" type="Node3D" parent="." unique_id=1631134596 node_paths=PackedStringArray("unit_dict")]
 unique_name_in_owner = true
 script = ExtResource("4_gvruc")
+unit_dict = {
+Vector2i(-1, -5): NodePath("Aberrion/Serge"),
+Vector2i(0, 4): NodePath("Oromound/Serge")
+}
 
 [node name="Oromound" type="Node3D" parent="Units" unique_id=156901073]
 
@@ -445,13 +449,13 @@ Faction_data = Dictionary[String, ExtResource("12_q6qwg")]({
 "Seranna": SubResource("Resource_t8i2m")
 })
 
-[node name="UnitData" type="Node" parent="." unique_id=253214659 node_paths=PackedStringArray("unit_data")]
+[node name="UnitData" type="Node" parent="." unique_id=253214659]
 unique_name_in_owner = true
 script = ExtResource("22_gk0jg")
-unit_data = {
+unit_instance_data = Dictionary[String, PackedScene]({
 "0": ExtResource("5_rnbtm"),
 "1": ExtResource("6_rnbtm")
-}
+})
 
 [connection signal="pressed" from="UI/ActionUI/Wait" to="Grid" method="wait_selected_unit"]
 [connection signal="pressed" from="UI/ActionUI/Action1" to="Grid" method="button_capacity_1"]

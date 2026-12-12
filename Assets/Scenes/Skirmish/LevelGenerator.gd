@@ -6,6 +6,7 @@ const LEVEL_PATH: String = "res://Assets/Levels/" #Chemin du fichier des levels
 @onready var grid: Node3D = %Grid
 @onready var unit_database: UnitDatabase = %UnitData
 @onready var unit_manager: UnitManager = %Units
+@onready var grid_manager: GridManager = %Grid
 @export var level_index: int = 0
 var level: SavedLevel
 
@@ -37,7 +38,7 @@ func save_level() -> void:
 			"rotation": tile_map.get_cell_item_orientation(cell)
 		})
 	level.grid_dict = grid_dict
-	level.unit_dict = [{"id": "0", "position": Vector2i(-1,-5), "rotation": 0},
+	level.unit_dict = [{"id": "0", "position": Vector2i(-1,-5), "rotation": 27},
 						{"id": "1", "position": Vector2i(0,4), "rotation": 0}]
 	var path: String = _get_level_file(level_index)
 	var err: Error = ResourceSaver.save(level, path)
@@ -73,9 +74,13 @@ func load_tilemap() -> void:
 		)
 
 func load_units() -> void:
+	#Instanite chaque unité du niveau en modifiant ses statiqtiques si besoin et en les rajoutant en tant qu'enfant de leurs factions
 	for unit_data in level.unit_dict:
-		var unit_instance = unit_database.get_unit(unit_data["id"]).instantiate()
-		var unit: Unit = unit_instance.get_script().get_unit_script()
+		var unit_instance = unit_database.get_unit_instance(unit_data["id"]).instantiate()
+		var unit: Unit = unit_instance
+		unit.position = Vector3(unit_data["position"].x * 6.25 + 3.125,6.25,unit_data["position"].y * 6.25 + 3.125)
+		unit.rotate_y(unit_data["rotation"]) #Ne fais rien visiblement et ne comprend pas pourquoi
+		unit_manager.unit_dict[unit_data["position"]] = unit
 		for stat in unit_data.keys():
 			if stat not in ["id","position","rotation"]: unit.set_stat(stat, unit_data[stat])
 		var faction: String = unit.unitFaction
@@ -85,3 +90,5 @@ func load_units() -> void:
 func clear_level() -> void:
 	#Retire la Gridmap
 	tile_map.clear()
+	for faction in unit_manager.get_children(): for unit in faction.get_children():
+			unit.queue_free()

@@ -728,7 +728,7 @@ grid_dict = Array[Dictionary]([{
 unit_dict = Array[Dictionary]([{
 "id": "0",
 "position": Vector2i(-1, -5),
-"rotation": 0
+"rotation": 27
 }, {
 "id": "1",
 "position": Vector2i(0, 4),
