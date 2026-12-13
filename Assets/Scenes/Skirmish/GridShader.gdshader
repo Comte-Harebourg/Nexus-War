@@ -35,6 +35,7 @@ void fragment() {
 
 	ALBEDO = mix(color_data.rgb, border_color, border_mask);
 	ALPHA = mix(fill_alpha, border_alpha, border_mask);
+	
 }
 
 //void light() {

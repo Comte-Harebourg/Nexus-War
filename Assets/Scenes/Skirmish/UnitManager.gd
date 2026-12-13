@@ -5,6 +5,7 @@ class_name UnitManager extends Node3D
 @export var danger_units: Array[Unit] = []
 @export var selected_capacity: Capacity = null
 @onready var faction_data: FactionDatabase = %FactionData
+@onready var tile_data: TileDatabase = %TileData
 
 func _ready() -> void:
 	update_units()
@@ -70,6 +71,8 @@ func result_attack(attacker: Unit, defender: Unit, cap: Capacity, counterattack:
 	var moral_loss: int = 0
 	if cap.penetration < defender.armor: damage /= defender.armor - cap.penetration + 1
 	if cap.isMulticible: damage *= defender.member
+	damage = int(damage * (1 - (float(tile_data.get_tile(grid_manager.get_tile_type(unit_dict.find_key(defender))).cover) / 5)))
+	print("Les dégâts infligés sont de {damage} avec un couverture de {cover}".format({"damage": damage, "cover": tile_data.get_tile(grid_manager.get_tile_type(unit_dict.find_key(defender))).cover}))
 	for i in range(attacker.member - attacker.demoralized_member):
 		multi_damage = damage
 		while multi_damage != 0:
@@ -90,12 +93,17 @@ func result_attack(attacker: Unit, defender: Unit, cap: Capacity, counterattack:
 
 func moral_change(unit: Unit, moral: int, is_positive: bool = false) -> void:
 	#Réduit le moral d'une unité du montant donnée ou l'augmente si true en paramètre supplémentaire
-	#Renvoie true si l'unité est encore active sinon false
-	while moral != 0 and unit.demoralized_member != (unit.member if is_positive else 0):
-		if moral < unit.maxMoral - unit.moral:
-			unit.moral += moral if is_positive else -moral
+	#Renvoie true si l'unité est encore active sinon fals
+	print("L'unité {unit} va perdre {moral} moral".format({"unit": unit.unitName, "moral": moral}))
+	while moral != 0 and unit.demoralized_member != (0 if is_positive else unit.member):
+		if moral < unit.maxMoral - unit.moral: 
+			unit.moral += moral if is_positive else - moral
+			print("Le premier membre a perdu {moral} moral pour atteindre {unit_moral}".format({"moral": moral, "unit_moral": unit.moral}))
 			moral = 0
 		else:
-			unit.demoralized_member += 1 if is_positive else -1
-			moral -= unit.maxMoral - unit.moral
+			unit.demoralized_member -= 1 if is_positive else -1
+			moral -= unit.moral
+			unit.moral = unit.maxMoral
+			print("L'unité a 1 membre de plus démoralisé, il reste {moral} moral à perdre".format({"moral": moral}))
 	if unit.demoralized_member == unit.member: unit.is_active = false
+	print("L'unité {unit} a maintenant {demoralized_member} membres démoralisés".format({"unit": unit.unitName, "demoralized_member": unit.demoralized_member}))

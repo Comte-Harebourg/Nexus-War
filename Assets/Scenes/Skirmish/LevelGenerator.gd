@@ -13,6 +13,7 @@ var level: SavedLevel
 #Affiche des boutons dans l'éditeur pour lancer les fonctions
 @export_tool_button("Sauvegarder le niveau", "Save") var save_button: Callable = save_level
 @export_tool_button("Charger le niveau", "Load") var load_button: Callable = load_current_level
+@export_tool_button("Charger le niveau sans unité", "Load") var load_button_whithout_units: Callable = load_current_level_without_units
 @export_tool_button("Retirer le niveau", "Clear") var clear_button: Callable = clear_level
 
 func _ready() -> void:
@@ -38,8 +39,12 @@ func save_level() -> void:
 			"rotation": tile_map.get_cell_item_orientation(cell)
 		})
 	level.grid_dict = grid_dict
-	level.unit_dict = [{"id": "0", "position": Vector2i(-1,-5), "rotation": 27},
-						{"id": "1", "position": Vector2i(0,4), "rotation": 0}]
+	var unit_dict: Array[Dictionary] = []
+	for spwaner: Spawner in tile_map.get_children():
+		unit_dict.append({"id": spwaner.id,
+		"position": Vector2i(int((spwaner.position.x-3.125)/6.25),int((spwaner.position.z-3.125)/6.25)),
+		"rotation": spwaner.rotation.y})
+	level.unit_dict = unit_dict
 	var path: String = _get_level_file(level_index)
 	var err: Error = ResourceSaver.save(level, path)
 	if err == OK:
@@ -47,7 +52,7 @@ func save_level() -> void:
 	else:
 		push_error("Échec de la sauvegarde (code %d) : %s" % [err, path])
 
-func load_level(index) -> void:
+func load_level(index, units: bool = true) -> void:
 	#Charge le level de l'index en paramètre
 	var path: String = _get_level_file(index)
 	if not ResourceLoader.exists(path):
@@ -56,16 +61,20 @@ func load_level(index) -> void:
 	level = ResourceLoader.load(path) as SavedLevel
 	if level:
 		print("Level {index} chargé avec succès".format({"index": index}))
+		clear_level()
 		load_tilemap()
-		load_units()
+		if units: load_units()
 
 func load_current_level():
 	#Fonction servant uniquement au bouton de l'éditeur
 	load_level(level_index)
 
+func load_current_level_without_units():
+	#Fonction servant uniquement au bouton de l'éditeur
+	load_level(level_index, false)
+
 func load_tilemap() -> void:
 	#Génère la Gridmap selon le level chargé
-	tile_map.clear()
 	for cell_data: Dictionary in level.grid_dict:
 		tile_map.set_cell_item(
 			cell_data["position"],

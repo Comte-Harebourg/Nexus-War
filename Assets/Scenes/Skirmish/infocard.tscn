@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b6ytfg6kxe5lm"]
 
-[ext_resource type="Script" uid="uid://c2q4g3gkrl5lm" path="res://Assets/Scenes/Skirmish/infocard.gd" id="1_og0ek"]
+[ext_resource type="Script" uid="uid://c2q4g3gkrl5lm" path="res://Assets/Scenes/Skirmish/Infocard.gd" id="1_og0ek"]
 [ext_resource type="Texture2D" uid="uid://df02uub7x2wvl" path="res://Assets/Sprites/infocard.png" id="1_v8xge"]
 [ext_resource type="FontFile" uid="uid://cjr3foxra8cah" path="res://Assets/Sprites/NexusFont.png" id="2_sid3e"]
 
@@ -297,6 +297,7 @@ border_color = Color(0, 0, 0, 1)
 [node name="Infocard" type="Sprite3D" unique_id=744231785]
 transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, 0, 0)
 billboard = 1
+alpha_cut = 1
 texture_filter = 0
 texture = SubResource("ViewportTexture_50wgm")
 script = ExtResource("1_og0ek")

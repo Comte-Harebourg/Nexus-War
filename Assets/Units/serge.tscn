@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://mvm8cu2bf0is" path="res://Assets/Models/Unit/Serge_1.png" id="2_ejgad"]
 [ext_resource type="Texture2D" uid="uid://bpexrv8bci67c" path="res://Assets/Sprites/Icons/IconsFusilier.png" id="2_fcs76"]
 [ext_resource type="Script" uid="uid://b0xkhkjhlcqwl" path="res://Assets/Scenes/Skirmish/capacity.gd" id="4_tu4la"]
-[ext_resource type="Script" uid="uid://c2q4g3gkrl5lm" path="res://Assets/Scenes/Skirmish/infocard.gd" id="6_xqifp"]
+[ext_resource type="Script" uid="uid://c2q4g3gkrl5lm" path="res://Assets/Scenes/Skirmish/Infocard.gd" id="6_xqifp"]
 [ext_resource type="Texture2D" uid="uid://df02uub7x2wvl" path="res://Assets/Sprites/infocard.png" id="7_sksmq"]
 [ext_resource type="FontFile" uid="uid://cjr3foxra8cah" path="res://Assets/Sprites/NexusFont.png" id="8_nciq1"]
 
@@ -1660,7 +1660,7 @@ isAttack = true
 isMulticible = true
 minRange = 9
 maxRange = 9
-damage = 50
+damage = 25
 rayon = 1
 
 [node name="Infocard" type="Sprite3D" parent="." unique_id=132897689]

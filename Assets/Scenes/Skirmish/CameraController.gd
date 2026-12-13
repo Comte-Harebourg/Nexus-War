@@ -12,7 +12,7 @@ var rotate_target: float
 var min_rotation: float = 0
 var max_rotation: float = 90
 var zoom_speed: float = 3.
-var zoom_target: float
+@export var zoom_target: float
 var min_zoom: float = -40.
 var max_zoom: float = 20.
 var camera_sensitivity: float = 0.2

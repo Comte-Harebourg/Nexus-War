@@ -6,6 +6,7 @@
 [ext_resource type="MeshLibrary" uid="uid://bq45l3rhheeji" path="res://Assets/Models/Tile/TileTree.tres" id="1_xsyoc"]
 [ext_resource type="Script" uid="uid://c66scf2wbfse4" path="res://Assets/Scenes/Skirmish/GridManager.gd" id="2_j6jm6"]
 [ext_resource type="Script" uid="uid://clgcm6t516gx" path="res://Assets/Scenes/Skirmish/CameraController.gd" id="2_xsyoc"]
+[ext_resource type="Script" uid="uid://c62yhbbvjkdrg" path="res://Assets/Scenes/Skirmish/spawner.gd" id="4_2djc8"]
 [ext_resource type="Script" uid="uid://dgawjrfnp7osn" path="res://Assets/Scenes/Skirmish/UnitManager.gd" id="4_gvruc"]
 [ext_resource type="PackedScene" uid="uid://dedxmss4bnfj2" path="res://Assets/Units/serge.tscn" id="5_rnbtm"]
 [ext_resource type="Material" uid="uid://3l6jucqbeu6v" path="res://Assets/Scenes/Skirmish/GridShaderMaterial.tres" id="5_u0omu"]
@@ -199,6 +200,21 @@ data = {
 }
 metadata/_editor_floor_ = Vector3(0, 0, 0)
 
+[node name="Spawner" type="Sprite3D" parent="TileMap" unique_id=578998055]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.125, 6.5, 28.125)
+script = ExtResource("4_2djc8")
+id = "0"
+
+[node name="Spawner2" type="Sprite3D" parent="TileMap" unique_id=93014731]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -3.125, 6.5, -28.125)
+script = ExtResource("4_2djc8")
+id = "1"
+
+[node name="Spawner3" type="Sprite3D" parent="TileMap" unique_id=1887020908]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 9.375, 6.5, -15.625)
+script = ExtResource("4_2djc8")
+id = "1"
+
 [node name="Grid" type="Node3D" parent="." unique_id=531574636]
 unique_name_in_owner = true
 script = ExtResource("2_j6jm6")
@@ -236,8 +252,9 @@ metadata/_aseprite_wizard_source_file_hash_ = "a0a698ae1fc2c622d6acd6838ce1eac6"
 unique_name_in_owner = true
 script = ExtResource("4_gvruc")
 unit_dict = {
-Vector2i(-1, -5): NodePath("Aberrion/Serge"),
-Vector2i(0, 4): NodePath("Oromound/Serge")
+Vector2i(-1, -5): NodePath("Oromound/Serge"),
+Vector2i(0, 4): NodePath("Aberrion/Serge"),
+Vector2i(1, -3): NodePath("Oromound/@Node3D@24731")
 }
 
 [node name="Oromound" type="Node3D" parent="Units" unique_id=156901073]
