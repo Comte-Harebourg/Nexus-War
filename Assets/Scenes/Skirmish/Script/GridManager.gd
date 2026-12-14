@@ -44,6 +44,7 @@ func _ready() -> void:
 
 func _input(event: InputEvent) -> void:
 	#Logique de clic de la souris sur la grille
+	#Oui c'est le bordel mais la moitié du jeu tient là dedans
 	
 	#Clic droit
 	if event.is_action("right_mouse_click") and event.is_pressed():
@@ -402,7 +403,7 @@ func get_move_type(address: Vector2i) -> String:
 	return tile_database.get_tile(tile_map.mesh_library.get_item_name(tile_map.get_cell_item(Vector3(address.x,0,address.y)))).move_type
 
 func pathfinding(origin: Vector2i, unit: Unit) -> Array[Vector2i]:
-	#Renvoie toutes les adresses atteignables depuis origin (incluse) avec une certaine speed
+	#Renvoie toutes les adresses atteignables depuis origin (incluse) par une certaine unité
 	#Le coût d'une case est move_dict[move_type], les types absents de move_dict sont infranchissables
 	var speed: float = unit.speed
 	var move_dict: Dictionary[String, float] = unit.move_dict
@@ -437,7 +438,7 @@ func pathfinding(origin: Vector2i, unit: Unit) -> Array[Vector2i]:
 	return reachable
 
 class FactionTiles:
-	#Nested Type pour separate_by_faction
+	#Nested Type pour separate_by_faction et get_all_unit_attacks, ne sert à rien d'autre
 	var tiles: Array[Vector2i] = []
 
 func separate_by_faction(tiles: Array[Vector2i]) -> Dictionary[String, FactionTiles]:
@@ -478,3 +479,25 @@ func get_tiles_in_range(origin: Vector2i, maxRange: int, minRange: int = 0) -> A
 		if is_legal_tile(origin+i):
 			result.append(origin+i)
 	return result
+
+func get_all_unit_moves(unit: Unit) -> Array[Vector2i]:
+	#Renvoie les adresses de toutes les cases sur lesquelles l'unité données peut se rendre
+	var research: Dictionary[String, FactionTiles] = separate_by_faction(pathfinding(unit_manager.unit_dict.find_key(unit), unit))
+	var blue_tiles: Array[Vector2i] = [unit_manager.unit_dict.find_key(unit)]
+	if research.has(""): for blue in research[""].tiles: blue_tiles.append(blue)
+	return blue_tiles
+	
+func get_all_unit_attacks(unit: Unit, tiles: Array[Vector2i] = [unit_manager.unit_dict.find_key(unit)]) -> Dictionary[Capacity, FactionTiles]:
+	#Renvoie un dictionnaire de toutes les adresses atteignables par les capacités de l'unité fournie depuis les cases données
+	var red_tiles: Dictionary[Capacity, FactionTiles] = {}
+	for capa: Capacity in unit.capacitie:
+		if not capa.isAttack: break
+		var capa_range: Vector2i = unit_manager.get_attack_range(unit, capa)[0]
+		var target: FactionTiles = FactionTiles.new()
+		red_tiles[capa] = target
+		for tile: Vector2i in tiles:
+			for attack_tile: Vector2i in get_tiles_in_range(tile, capa_range.y, capa_range.x):
+				if unit_manager.unit_dict.has(attack_tile): if unit_manager.unit_dict[attack_tile].unitFaction != unit.unitFaction:
+					red_tiles[capa].tiles.append(tile)
+					break
+	return red_tiles

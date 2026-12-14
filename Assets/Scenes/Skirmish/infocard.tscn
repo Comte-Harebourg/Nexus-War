@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b6ytfg6kxe5lm"]
 
-[ext_resource type="Script" uid="uid://c2q4g3gkrl5lm" path="res://Assets/Scenes/Skirmish/Infocard.gd" id="1_og0ek"]
+[ext_resource type="Script" uid="uid://c2q4g3gkrl5lm" path="res://Assets/Scenes/Skirmish/Script/Infocard.gd" id="1_og0ek"]
 [ext_resource type="Texture2D" uid="uid://df02uub7x2wvl" path="res://Assets/Sprites/infocard.png" id="1_v8xge"]
 [ext_resource type="FontFile" uid="uid://cjr3foxra8cah" path="res://Assets/Sprites/NexusFont.png" id="2_sid3e"]
 

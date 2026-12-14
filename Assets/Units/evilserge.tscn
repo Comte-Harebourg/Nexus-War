@@ -1,11 +1,11 @@
 [gd_scene format=4 uid="uid://vtly5hm1clcv"]
 
-[ext_resource type="Script" uid="uid://bkuwqlauim8fa" path="res://Assets/Scenes/Skirmish/Unit.gd" id="1_l5s4t"]
+[ext_resource type="Script" uid="uid://bkuwqlauim8fa" path="res://Assets/Scenes/Skirmish/Script/Unit.gd" id="1_l5s4t"]
 [ext_resource type="Texture2D" uid="uid://dj0hccm4076k7" path="res://Assets/Sprites/Icons/IconsCharMoyen.png" id="2_56xc0"]
 [ext_resource type="Texture2D" uid="uid://d3jr28i8ukwug" path="res://Assets/Models/Unit/Serge_0.png" id="2_n6kwq"]
 [ext_resource type="Texture2D" uid="uid://mvm8cu2bf0is" path="res://Assets/Models/Unit/Serge_1.png" id="3_56xc0"]
-[ext_resource type="Script" uid="uid://b0xkhkjhlcqwl" path="res://Assets/Scenes/Skirmish/capacity.gd" id="4_n6kwq"]
-[ext_resource type="Script" uid="uid://c2q4g3gkrl5lm" path="res://Assets/Scenes/Skirmish/Infocard.gd" id="6_wwy0a"]
+[ext_resource type="Script" uid="uid://b0xkhkjhlcqwl" path="res://Assets/Scenes/Skirmish/Script/capacity.gd" id="4_n6kwq"]
+[ext_resource type="Script" uid="uid://c2q4g3gkrl5lm" path="res://Assets/Scenes/Skirmish/Script/Infocard.gd" id="6_wwy0a"]
 [ext_resource type="Texture2D" uid="uid://df02uub7x2wvl" path="res://Assets/Sprites/infocard.png" id="7_uwt0k"]
 [ext_resource type="FontFile" uid="uid://cjr3foxra8cah" path="res://Assets/Sprites/NexusFont.png" id="8_ucjuf"]
 

@@ -21,3 +21,4 @@ class_name Unit extends Node3D
 @export var icon: Texture2D
 @export var is_active: bool = true
 @export var infocard: Infocard
+@export var faction_IA: Faction_IA

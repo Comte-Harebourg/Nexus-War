@@ -58,6 +58,8 @@ func refresh_units() -> void:
 func kill_unit(unit: Unit) -> void:
 	#Supprime une unité de la partie
 	print("L'unité {unit} en {position} a été tuée".format({"unit": unit.unitName, "position": unit_dict.find_key(unit)}))
+	if unit.faction_IA: unit.faction_IA.remove_unit(unit)
+	else: print("L'unité n'avait pas de faction assignée")
 	unit_dict.erase(grid_manager.position_to_adress(unit.position))
 	danger_units.erase(unit) #Potentiel bug, à tester
 	unit.queue_free()

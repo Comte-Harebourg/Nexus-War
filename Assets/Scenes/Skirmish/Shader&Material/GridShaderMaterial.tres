@@ -1,6 +1,6 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://3l6jucqbeu6v"]
 
-[ext_resource type="Shader" uid="uid://br7vyuh1s3ilp" path="res://Assets/Scenes/Skirmish/GridShader.gdshader" id="1_gl656"]
+[ext_resource type="Shader" uid="uid://br7vyuh1s3ilp" path="res://Assets/Scenes/Skirmish/Shader&Material/GridShader.gdshader" id="1_gl656"]
 
 [resource]
 render_priority = -1
