@@ -3,20 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b8lfljaakysuk"
-path="res://.godot/imported/IconsSupport.png-366c8355ff2088f3b6d72cd1b9f45ac4.ctex"
+path="res://.godot/imported/IconsSupport.png-72e043fc3fe28b783734fb788c8da069.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sprites/Icons/IconsSupport.png"
-dest_files=["res://.godot/imported/IconsSupport.png-366c8355ff2088f3b6d72cd1b9f45ac4.ctex"]
+source_file="res://Assets/Sprites/icons/IconsSupport.png"
+dest_files=["res://.godot/imported/IconsSupport.png-72e043fc3fe28b783734fb788c8da069.ctex"]
 
 [params]
 
 compress/mode=0
 compress/high_quality=false
+compress/high_quality_mode=0
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
@@ -25,6 +26,8 @@ compress/normal_map=0
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1
+mipmaps/preserve_alpha_test_coverage=false
+mipmaps/alpha_test_threshold=0.5
 roughness/mode=0
 roughness/src_normal=""
 process/channel_remap/red=0

@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://ct7gwbm1tyb0t"]
 
+[ext_resource type="ButtonGroup" uid="uid://bckqi82g1ywb2" path="res://Assets/Scenes/Menu/factions_group.tres" id="1_6bwh7"]
+
 [node name="Options" type="Control" unique_id=48584948]
 layout_mode = 3
 anchors_preset = 15
@@ -7,3 +9,80 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=789620329]
+
+[node name="show_grid" type="CheckBox" parent="CanvasLayer" unique_id=1849940441]
+offset_left = 147.0
+offset_top = 118.0
+offset_right = 322.0
+offset_bottom = 196.0
+text = "Afficher la grille"
+
+[node name="quit" type="Button" parent="CanvasLayer" unique_id=395699060]
+offset_left = 562.0
+offset_top = 306.0
+offset_right = 627.0
+offset_bottom = 337.0
+text = "Quitter"
+
+[node name="default_values" type="Button" parent="CanvasLayer" unique_id=1176433708]
+offset_left = 195.0
+offset_top = 339.0
+offset_right = 454.0
+offset_bottom = 370.0
+text = "Remettre aux valeurs par défaut"
+
+[node name="values_saving" type="Button" parent="CanvasLayer" unique_id=1727050697]
+offset_left = 556.0
+offset_top = 357.0
+offset_right = 815.0
+offset_bottom = 388.0
+text = "Sauvegarder"
+
+[node name="Factions" type="VBoxContainer" parent="CanvasLayer" unique_id=766034543]
+offset_left = 487.0
+offset_top = 117.0
+offset_right = 804.0
+offset_bottom = 200.0
+
+[node name="factions_choices_label" type="Label" parent="CanvasLayer/Factions" unique_id=280839257]
+layout_mode = 2
+text = "Choix de la faction"
+horizontal_alignment = 1
+
+[node name="factions_choices" type="HBoxContainer" parent="CanvasLayer/Factions" unique_id=169028967]
+layout_mode = 2
+alignment = 1
+
+[node name="Seranna" type="Button" parent="CanvasLayer/Factions/factions_choices" unique_id=747678528]
+layout_mode = 2
+toggle_mode = true
+button_group = ExtResource("1_6bwh7")
+text = "Seranna"
+
+[node name="Aberrion" type="Button" parent="CanvasLayer/Factions/factions_choices" unique_id=1158509330]
+layout_mode = 2
+toggle_mode = true
+button_group = ExtResource("1_6bwh7")
+text = "Aberrion"
+
+[node name="Oromund" type="Button" parent="CanvasLayer/Factions/factions_choices" unique_id=1228521240]
+layout_mode = 2
+toggle_mode = true
+button_group = ExtResource("1_6bwh7")
+text = "Oromund"
+
+[node name="Speed" type="VBoxContainer" parent="CanvasLayer" unique_id=227707587]
+offset_left = 179.0
+offset_top = 229.0
+offset_right = 451.0
+offset_bottom = 282.0
+
+[node name="animations_speed_label" type="Label" parent="CanvasLayer/Speed" unique_id=664982270]
+layout_mode = 2
+text = "Vitesse des animations"
+horizontal_alignment = 1
+
+[node name="animations_speed" type="HSlider" parent="CanvasLayer/Speed" unique_id=1656642945]
+layout_mode = 2
