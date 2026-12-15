@@ -16,6 +16,8 @@ extends CanvasLayer
 @onready var tile_data: TileDatabase = %TileData
 @export var positive_cover_colors: Array[Color] = [Color(0.467, 0.467, 1.0, 1.0), Color(0.337, 0.337, 1.0, 1.0)]
 @export var negative_cover_colors: Array[Color] = [Color(1.0, 0.467, 0.467, 1.0), Color(1.0, 0.337, 0.337, 1.0)]
+@onready var turn_animation: TextureRect = %TurnAnimationSrite
+@onready var turn_animation_label: Label = %TurnAnimationLabel
 
 func update_faction_ui(turn: int, faction: String) -> void:
 	#Mets à jour l'UI de Faction avec le nombre de tour et l'icone de faction
@@ -58,3 +60,15 @@ func change_ui_colors(faction: String) -> void:
 	#Change al couleur de l'ui pour s'accorder à une faction donnée en paramètre
 	faction_ui.material.set_shader_parameter("output_palette_array", [faction_data.get_faction_colors(faction)[2],faction_data.get_faction_colors(faction)[1]])
 	tile_ui.material.set_shader_parameter("output_palette_array", [faction_data.get_faction_colors(faction)[2],faction_data.get_faction_colors(faction)[1]])
+	turn_animation.material.set_shader_parameter("output_palette_array", [faction_data.get_faction_colors(faction)[0],faction_data.get_faction_colors(faction)[1]])
+
+func play_turn_animation(turn: int) -> void:
+	#Joue l'animation du changement de tour
+	turn_animation_label.text = "TOUR " + str(turn)
+	turn_animation.visible = true
+	turn_animation.position = Vector2(-1152.0, 260)
+	var tween: Tween = get_tree().create_tween().set_trans(Tween.TRANS_CIRC).set_ease(Tween.EASE_OUT_IN)
+	await tween.tween_property(turn_animation, "position", Vector2(1152.0, 260), 1.68).finished
+	turn_animation.visible = false
+	
+	

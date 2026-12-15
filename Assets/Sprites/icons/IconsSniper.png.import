@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dnap2wiv6nav0"
-path="res://.godot/imported/IconsSniper.png-9a3810557d74c05426e31c82a1f23fc0.ctex"
+path="res://.godot/imported/IconsSniper.png-95392df3e4826de254b828dbdbc070d7.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sprites/icons/IconsSniper.png"
-dest_files=["res://.godot/imported/IconsSniper.png-9a3810557d74c05426e31c82a1f23fc0.ctex"]
+source_file="res://Assets/Sprites/Icons/IconsSniper.png"
+dest_files=["res://.godot/imported/IconsSniper.png-95392df3e4826de254b828dbdbc070d7.ctex"]
 
 [params]
 

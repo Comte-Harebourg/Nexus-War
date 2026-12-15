@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bjfdgsuyx8lua"
-path="res://.godot/imported/IconsMedecin.png-4d37e5c46e8fa6cd8a6c4f999b5f936c.ctex"
+path="res://.godot/imported/IconsMedecin.png-cf3d012f2b7d462576d36bdeaa03c104.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sprites/icons/IconsMedecin.png"
-dest_files=["res://.godot/imported/IconsMedecin.png-4d37e5c46e8fa6cd8a6c4f999b5f936c.ctex"]
+source_file="res://Assets/Sprites/Icons/IconsMedecin.png"
+dest_files=["res://.godot/imported/IconsMedecin.png-cf3d012f2b7d462576d36bdeaa03c104.ctex"]
 
 [params]
 

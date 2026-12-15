@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bmarnvtp6pqld"
-path="res://.godot/imported/IconsRoquettier.png-19a0c6cd642b40ba079213e6b19b0585.ctex"
+path="res://.godot/imported/IconsRoquettier.png-76e90462c9f8b9153fcd919830677217.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sprites/icons/IconsRoquettier.png"
-dest_files=["res://.godot/imported/IconsRoquettier.png-19a0c6cd642b40ba079213e6b19b0585.ctex"]
+source_file="res://Assets/Sprites/Icons/IconsRoquettier.png"
+dest_files=["res://.godot/imported/IconsRoquettier.png-76e90462c9f8b9153fcd919830677217.ctex"]
 
 [params]
 

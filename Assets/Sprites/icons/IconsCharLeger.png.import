@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ctm2g7idh0kwu"
-path="res://.godot/imported/IconsCharLeger.png-1f9522c2bce67479b10cf2470fe36626.ctex"
+path="res://.godot/imported/IconsCharLeger.png-5572d4ca4d3f1952f6c12588080b88eb.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sprites/icons/IconsCharLeger.png"
-dest_files=["res://.godot/imported/IconsCharLeger.png-1f9522c2bce67479b10cf2470fe36626.ctex"]
+source_file="res://Assets/Sprites/Icons/IconsCharLeger.png"
+dest_files=["res://.godot/imported/IconsCharLeger.png-5572d4ca4d3f1952f6c12588080b88eb.ctex"]
 
 [params]
 
