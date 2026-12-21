@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://ct7gwbm1tyb0t"]
 
 [ext_resource type="ButtonGroup" uid="uid://bckqi82g1ywb2" path="res://Assets/Scenes/Menu/factions_group.tres" id="1_6bwh7"]
+[ext_resource type="Script" uid="uid://c8ctdaf1751tv" path="res://Assets/Scenes/Menu/options.gd" id="1_jj1m0"]
 
 [node name="Options" type="Control" unique_id=48584948]
 layout_mode = 3
@@ -9,6 +10,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_jj1m0")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=789620329]
 
@@ -86,3 +88,12 @@ horizontal_alignment = 1
 
 [node name="animations_speed" type="HSlider" parent="CanvasLayer/Speed" unique_id=1656642945]
 layout_mode = 2
+
+[connection signal="toggled" from="CanvasLayer/show_grid" to="." method="_on_show_grid_toggled"]
+[connection signal="pressed" from="CanvasLayer/quit" to="." method="_on_quit_pressed"]
+[connection signal="pressed" from="CanvasLayer/default_values" to="." method="_on_default_values_pressed"]
+[connection signal="pressed" from="CanvasLayer/values_saving" to="." method="_on_values_saving_pressed"]
+[connection signal="toggled" from="CanvasLayer/Factions/factions_choices/Seranna" to="." method="_on_seranna_toggled"]
+[connection signal="toggled" from="CanvasLayer/Factions/factions_choices/Aberrion" to="." method="_on_aberrion_toggled"]
+[connection signal="toggled" from="CanvasLayer/Factions/factions_choices/Oromund" to="." method="_on_oromund_toggled"]
+[connection signal="value_changed" from="CanvasLayer/Speed/animations_speed" to="." method="_on_animations_speed_value_changed"]
