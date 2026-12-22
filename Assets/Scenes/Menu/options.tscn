@@ -15,6 +15,7 @@ script = ExtResource("1_jj1m0")
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=789620329]
 
 [node name="show_grid" type="CheckBox" parent="CanvasLayer" unique_id=1849940441]
+unique_name_in_owner = true
 offset_left = 147.0
 offset_top = 118.0
 offset_right = 322.0
@@ -58,18 +59,21 @@ layout_mode = 2
 alignment = 1
 
 [node name="Seranna" type="Button" parent="CanvasLayer/Factions/factions_choices" unique_id=747678528]
+unique_name_in_owner = true
 layout_mode = 2
 toggle_mode = true
 button_group = ExtResource("1_6bwh7")
 text = "Seranna"
 
 [node name="Aberrion" type="Button" parent="CanvasLayer/Factions/factions_choices" unique_id=1158509330]
+unique_name_in_owner = true
 layout_mode = 2
 toggle_mode = true
 button_group = ExtResource("1_6bwh7")
 text = "Aberrion"
 
 [node name="Oromund" type="Button" parent="CanvasLayer/Factions/factions_choices" unique_id=1228521240]
+unique_name_in_owner = true
 layout_mode = 2
 toggle_mode = true
 button_group = ExtResource("1_6bwh7")
@@ -87,6 +91,7 @@ text = "Vitesse des animations"
 horizontal_alignment = 1
 
 [node name="animations_speed" type="HSlider" parent="CanvasLayer/Speed" unique_id=1656642945]
+unique_name_in_owner = true
 layout_mode = 2
 
 [connection signal="toggled" from="CanvasLayer/show_grid" to="." method="_on_show_grid_toggled"]
