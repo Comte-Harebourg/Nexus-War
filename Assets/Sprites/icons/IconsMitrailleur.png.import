@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cuqu04kkboue4"
-path="res://.godot/imported/IconsMitrailleur.png-fee78bdfcadacc80f2540d21a7f7c6a5.ctex"
+path="res://.godot/imported/IconsMitrailleur.png-e067294218f040bbb2c4bc403c9f3215.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sprites/icons/IconsMitrailleur.png"
-dest_files=["res://.godot/imported/IconsMitrailleur.png-fee78bdfcadacc80f2540d21a7f7c6a5.ctex"]
+source_file="res://Assets/Sprites/Icons/IconsMitrailleur.png"
+dest_files=["res://.godot/imported/IconsMitrailleur.png-e067294218f040bbb2c4bc403c9f3215.ctex"]
 
 [params]
 

@@ -41,6 +41,12 @@ horizontal_alignment = 1
 unique_name_in_owner = true
 layout_mode = 2
 
+[node name="speed_label" type="Label" parent="CanvasLayer/VBoxContainer/Speed" unique_id=1226795480]
+unique_name_in_owner = true
+layout_mode = 2
+text = "0"
+horizontal_alignment = 1
+
 [node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/VBoxContainer" unique_id=360460137]
 layout_mode = 2
 
@@ -75,12 +81,13 @@ unique_name_in_owner = true
 layout_mode = 2
 toggle_mode = true
 button_group = ExtResource("1_6bwh7")
-text = "Oromund"
+text = "Oromound"
 
-[node name="show_grid" type="CheckBox" parent="CanvasLayer/VBoxContainer/HBoxContainer" unique_id=1849940441]
+[node name="show_grid" type="CheckBox" parent="CanvasLayer/VBoxContainer" unique_id=1849940441]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Afficher la grille"
+icon_alignment = 1
 
 [node name="default_values" type="Button" parent="CanvasLayer/VBoxContainer" unique_id=1176433708]
 layout_mode = 2
@@ -94,11 +101,12 @@ text = "Sauvegarder"
 layout_mode = 2
 text = "Quitter"
 
+[connection signal="drag_ended" from="CanvasLayer/VBoxContainer/Speed/animations_speed" to="." method="_on_speed_change"]
 [connection signal="value_changed" from="CanvasLayer/VBoxContainer/Speed/animations_speed" to="." method="_on_animations_speed_value_changed"]
 [connection signal="toggled" from="CanvasLayer/VBoxContainer/HBoxContainer/Factions/factions_choices/Seranna" to="." method="_on_seranna_toggled"]
 [connection signal="toggled" from="CanvasLayer/VBoxContainer/HBoxContainer/Factions/factions_choices/Aberrion" to="." method="_on_aberrion_toggled"]
 [connection signal="toggled" from="CanvasLayer/VBoxContainer/HBoxContainer/Factions/factions_choices/Oromund" to="." method="_on_oromund_toggled"]
-[connection signal="toggled" from="CanvasLayer/VBoxContainer/HBoxContainer/show_grid" to="." method="_on_show_grid_toggled"]
+[connection signal="toggled" from="CanvasLayer/VBoxContainer/show_grid" to="." method="_on_show_grid_toggled"]
 [connection signal="pressed" from="CanvasLayer/VBoxContainer/default_values" to="." method="_on_default_values_pressed"]
 [connection signal="pressed" from="CanvasLayer/VBoxContainer/values_saving" to="." method="_on_values_saving_pressed"]
 [connection signal="pressed" from="CanvasLayer/VBoxContainer/quit" to="." method="_on_quit_pressed"]

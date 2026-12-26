@@ -9,7 +9,7 @@ var err = config.load("res://Assets/Scenes/Menu/saved_values.cfg")
 @onready var aberrion: Button = %Aberrion
 @onready var oromund: Button = %Oromund
 @onready var seranna: Button = %Seranna
-
+@onready var speed_label: Label = %speed_label
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -22,15 +22,13 @@ func _ready() -> void:
 		var vitesse = config.get_value(joueur,"vitesse")
 		config.set_value(joueur, "vitesse", vitesse)
 		animations_speed.set_value_no_signal(vitesse)
+		speed_label.text = str(vitesse)
 		var grille = config.get_value(joueur,"grille")
 		config.set_value(joueur, "grille", grille)
 		show_grid.set_pressed_no_signal(grille)
-	pass # Replace with function body.
 
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+func _on_speed_change(change: bool) -> void:
+	if change: speed_label.text = str(animations_speed.value)
 
 func _on_quit_pressed() -> void:
 	get_tree().change_scene_to_file("res://Assets/Scenes/Menu/menu_0.tscn")
@@ -38,6 +36,7 @@ func _on_quit_pressed() -> void:
 
 func _on_default_values_pressed() -> void:
 	var err = config.load("res://Assets/Scenes/Menu/basics_values.cfg")
+	print("Valeurs par défaut chargées")
 	for joueur in config.get_sections():
 		var faction = config.get_value(joueur,"faction")
 		config.set_value(joueur, "faction", faction)
@@ -53,6 +52,7 @@ func _on_default_values_pressed() -> void:
 
 
 func _on_values_saving_pressed() -> void:
+	print("Valeurs sauvegardées")
 	config.save("res://Assets/Scenes/Menu/saved_values.cfg")
 
 

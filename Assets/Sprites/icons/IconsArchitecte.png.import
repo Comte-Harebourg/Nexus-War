@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://brdmq75jh20cx"
-path="res://.godot/imported/IconsArchitecte.png-3b1b907aeccedf84f5bfc891dcc3c32a.ctex"
+path="res://.godot/imported/IconsArchitecte.png-2164a15b949f859ed29b8d33c1aaad6c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sprites/icons/IconsArchitecte.png"
-dest_files=["res://.godot/imported/IconsArchitecte.png-3b1b907aeccedf84f5bfc891dcc3c32a.ctex"]
+source_file="res://Assets/Sprites/Icons/IconsArchitecte.png"
+dest_files=["res://.godot/imported/IconsArchitecte.png-2164a15b949f859ed29b8d33c1aaad6c.ctex"]
 
 [params]
 

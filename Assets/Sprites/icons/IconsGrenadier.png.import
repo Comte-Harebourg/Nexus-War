@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://l6rvpiwflugi"
-path="res://.godot/imported/IconsGrenadier.png-6092e22741a8f21fa836c8e7e6b55695.ctex"
+path="res://.godot/imported/IconsGrenadier.png-5f0613fbaaa13391283744513ec45f15.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sprites/icons/IconsGrenadier.png"
-dest_files=["res://.godot/imported/IconsGrenadier.png-6092e22741a8f21fa836c8e7e6b55695.ctex"]
+source_file="res://Assets/Sprites/Icons/IconsGrenadier.png"
+dest_files=["res://.godot/imported/IconsGrenadier.png-5f0613fbaaa13391283744513ec45f15.ctex"]
 
 [params]
 
