@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://c28y51sq5yy8h"]
+
+[ext_resource type="Script" uid="uid://xxf0y8pwtpy4" path="res://damage_pop_up.gd" id="1_yabgy"]
+
+[node name="DamagePopUp" type="Node3D" unique_id=1548327614]
+script = ExtResource("1_yabgy")

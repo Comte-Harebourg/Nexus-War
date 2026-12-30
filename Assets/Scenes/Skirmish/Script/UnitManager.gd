@@ -97,6 +97,7 @@ func moral_change(unit: Unit, moral: int, is_positive: bool = false) -> void:
 	#Réduit le moral d'une unité du montant donnée ou l'augmente si true en paramètre supplémentaire
 	#Renvoie true si l'unité est encore active sinon fals
 	print("L'unité {unit} va perdre {moral} moral".format({"unit": unit.unitName, "moral": moral}))
+	#unit.damage_pop_up.spawn_label(moral, 0) #En test !
 	while moral != 0 and unit.demoralized_member != (0 if is_positive else unit.member):
 		if moral < unit.maxMoral - unit.moral: 
 			unit.moral += moral if is_positive else - moral

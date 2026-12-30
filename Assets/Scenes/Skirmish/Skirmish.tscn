@@ -268,7 +268,7 @@ script = ExtResource("4_gvruc")
 unit_dict = {
 Vector2i(-1, -5): NodePath("Oromound/Serge"),
 Vector2i(0, 4): NodePath("Aberrion/Serge"),
-Vector2i(1, -3): NodePath("Oromound/@Node3D@24806")
+Vector2i(1, -3): NodePath("Oromound/@Node3D@42767")
 }
 
 [node name="Aberrion" type="Node3D" parent="Units" unique_id=1882503838]

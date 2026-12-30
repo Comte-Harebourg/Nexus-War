@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://d3jr28i8ukwug" path="res://Assets/Models/Unit/Serge_0.png" id="2_n6kwq"]
 [ext_resource type="Texture2D" uid="uid://mvm8cu2bf0is" path="res://Assets/Models/Unit/Serge_1.png" id="3_56xc0"]
 [ext_resource type="Script" uid="uid://b0xkhkjhlcqwl" path="res://Assets/Scenes/Skirmish/Script/capacity.gd" id="4_n6kwq"]
+[ext_resource type="Script" uid="uid://xxf0y8pwtpy4" path="res://damage_pop_up.gd" id="6_uwt0k"]
 [ext_resource type="Script" uid="uid://c2q4g3gkrl5lm" path="res://Assets/Scenes/Skirmish/Script/Infocard.gd" id="6_wwy0a"]
 [ext_resource type="Texture2D" uid="uid://df02uub7x2wvl" path="res://Assets/Sprites/infocard.png" id="7_uwt0k"]
 [ext_resource type="FontFile" uid="uid://cjr3foxra8cah" path="res://Assets/Sprites/NexusFont.png" id="8_ucjuf"]
@@ -1040,7 +1041,7 @@ border_color = Color(0, 0, 0, 1)
 bg_color = Color(0.8509804, 0.34117648, 0.3882353, 1)
 border_color = Color(0, 0, 0, 1)
 
-[node name="Serge" type="Node3D" unique_id=47402134 node_paths=PackedStringArray("animators", "capacitie", "infocard")]
+[node name="Serge" type="Node3D" unique_id=47402134 node_paths=PackedStringArray("animators", "capacitie", "infocard", "damage_pop_up")]
 script = ExtResource("1_l5s4t")
 unitName = "EvilSerge"
 unitFaction = "Oromound"
@@ -1064,6 +1065,7 @@ animators = [NodePath("Member/Member1/AnimationPlayer"), NodePath("Member/Member
 capacitie = [NodePath("Capacity/Attack")]
 icon = ExtResource("2_56xc0")
 infocard = NodePath("Infocard")
+damage_pop_up = NodePath("DamagePopUp")
 
 [node name="Member" type="Node3D" parent="." unique_id=7066234]
 
@@ -1650,6 +1652,12 @@ maxRange = 3
 damage = 25
 penetration = 2
 rayon = 1
+
+[node name="DamagePopUp" type="Node3D" parent="." unique_id=1803311475]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 12.5, 0)
+script = ExtResource("6_uwt0k")
+font_size = 320
+metadata/_custom_type_script = "uid://xxf0y8pwtpy4"
 
 [node name="Infocard" type="Sprite3D" parent="." unique_id=744231785]
 transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, 8.75, 0)
